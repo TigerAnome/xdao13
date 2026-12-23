@@ -201,7 +201,7 @@ main:has(#login){position:relative;isolation:isolate;overflow:hidden}
 .peak:after{inset:10%;animation-duration:2.4s}
 @media(prefers-reduced-motion:reduce){.sparkCore,.sparkTrail,.sanctum:after,.peak:after{animation:none;opacity:0}}
 
-#root.launch{pointer-events:none;touch-action:none;transform-origin:var(--aimX) var(--aimY);--chargeTime:1.5s;--rushTime:.34s}
+#root.launch{pointer-events:none;touch-action:none;transform-origin:var(--aimX) var(--aimY);--rushTime:.34s}
 #root.launch.diving{animation:portalDive var(--rushTime) cubic-bezier(.35,.04,.74,.35) both}
 body:has(.launch){overflow:hidden}
 .launch #circuit *,.launch .sanctum *,.launch .sanctum:after,body:has(.launch) #pcb *{animation-play-state:paused!important}
@@ -228,28 +228,16 @@ body:has(.launch){overflow:hidden}
 .ecosites img[src="./tapexnome-mark.webp"]{width:min(96%,168px);height:48px;margin:-5px 0 -1px;border-radius:0}
 #gate .primary{position:relative;overflow:visible}
 #gate .primary>span{position:relative;color:inherit;font:inherit;letter-spacing:inherit;z-index:1}
-
-.launch #gate .primary{animation:gateShake var(--chargeTime) linear both}
-.launch #gate .primary.spent{visibility:hidden;animation:none}
-@keyframes gateShake{
- 0%,42%,72%,100%{transform:translateX(0)}
- 0%{box-shadow:0 4px 18px #0004,inset 0 0 0 transparent}
- 37%{box-shadow:0 0 24px #ffcf6980,inset 0 0 24px #fff7c6db}
- 64%{box-shadow:0 0 10px #ffce6238,inset 0 0 8px #fff3bc55}
- 77%,87%{transform:translateX(-2px)}
- 82%,92%{transform:translateX(2px)}
- 96%{transform:translateX(-1px)}
- 100%{box-shadow:0 0 26px #ffd57888,inset 0 0 32px #fff8c8}
+.launch #gate #error:empty{display:grid;align-items:center}
+.launch #gate #error:empty::before{
+ content:"";display:block;height:4px;border-radius:4px;
+ background:linear-gradient(90deg,#b8802e,#ffdb7d 70%,#fff8cc) left center/0% 100% no-repeat,#294138;
+ box-shadow:0 0 7px #ffce622e;
+ animation:loginFill 2s linear both
 }
-.launch #gate .primary::after{
- content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
- background:linear-gradient(110deg,transparent 28%,#fffbe5a8 50%,transparent 72%) 180% center/240% 100% no-repeat;
- animation:gateGleam 1.08s ease-in-out both
-}
-@keyframes gateGleam{from{background-position:180% center}to{background-position:-80% center}}
+@keyframes loginFill{0%{background-size:0% 100%}95%,100%{background-size:100% 100%}}
 #gate .primary{appearance:none;-webkit-appearance:none;display:block;min-height:50px;isolation:isolate;filter:none}
 #gate .primary:disabled{color:black;filter:none;background-color:#f4d38e}
-.cardBurst{position:absolute;inset:0;width:100%;height:100%;visibility:hidden;overflow:visible;pointer-events:none;z-index:6}
 .offscreen *{animation-play-state:paused!important}
 
 svg.xi,#metrics svg.xi,.chart svg.xi{
