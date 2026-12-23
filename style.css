@@ -408,3 +408,62 @@ nav .xi,header .line .xi,button .xi,.route .xi{color:inherit}
 .network summary{cursor:pointer;color:#91cdb9;font-size:13px}
 .netFoot{position:sticky;bottom:0;padding:12px 0 max(12px,env(safe-area-inset-bottom));background:#071c18;z-index:2}
 .netFoot button{width:100%;padding:10px;background:linear-gradient(110deg,#cea054,#ffedb6,#e4ba68);color:#101910;font-weight:bold;border-color:#ffe6ad}
+
+
+#tierDialog:has(.seatDesk){
+ width:min(97vw,1440px);max-width:98vw;max-height:98dvh;padding:0;
+ --pad:clamp(10px,min(1.55vw,2.3dvh),26px);
+ --gap:clamp(4px,1.1dvh,12px);
+ --small:clamp(12px,1.7dvh,14px)
+}
+.seatDesk{display:grid;grid-template-columns:1fr 1fr 1.07fr;position:relative;height:min(95dvh,910px);grid-template-rows:minmax(0,1fr)}
+.seatDesk>div{min-width:0;padding:var(--pad);display:flex;flex-direction:column}
+.deskData{background:#04161288;border-inline:1px solid #225045}
+.seatDesk h3{font-size:clamp(15px,2.2dvh,19px);margin:var(--gap) 0}
+.seatDesk h3:first-child{margin:0 0 var(--gap)}
+.seatDesk p,.seatDesk .refBox p{font-size:var(--small);line-height:1.45;margin:var(--gap) 0}
+.seatDesk p:last-child{margin-bottom:0}
+.seatDesk .vault{grid-template-rows:100%;grid-template-columns:100%;flex:auto;height:0;min-height:200px;margin:var(--gap) 0}
+.seatDesk .hoverCard{height:min(72%,32vw,490px);max-width:86%}
+.seatDesk .dragHint{font-size:12px}
+.seatDesk .codePair>span{color:#e5f6ed;font-size:13px}
+.seatDesk .genesisCode{font-size:clamp(18px,1.8vw,25px)}
+.seatDesk .refBox{margin:var(--gap) 0 0;padding:var(--gap)}
+.seatDesk .refBox a{font-size:clamp(12px,1vw,14px)}
+.seatDesk .refBox p{margin-top:2px}
+#tierBody .deskData .entry,.seatDesk :is(td,th){padding:clamp(2px,calc(1.5dvh - 6px),10px) 0;font-size:clamp(12px,1.83dvh,15px);line-height:1.4}
+#tierBody .deskData .entry{flex-wrap:nowrap}
+#tierBody .deskData .track{margin:5px 0}
+.deskData .seatNote{margin:var(--gap) 0 0;font-size:11px}
+.deskData table{margin:0 0 auto}
+.deskData td:nth-child(2){font-weight:bold}
+.deskCharts{position:relative}
+.deskCharts>svg{width:100%;height:clamp(165px,34dvh,345px);flex:auto;min-height:0;max-height:350px}
+.deskCharts>p:first-of-type{margin:0}
+.deskCharts h3+p{margin-top:0}
+.deskCharts .segBar{margin:var(--gap) 0 2px}
+.deskCharts details{margin-top:auto;padding-top:var(--gap)}
+.deskCharts details[open]{position:absolute;bottom:var(--pad);left:var(--pad);right:var(--pad);padding:15px;background:#0c2a21;border:1px solid #477661;box-shadow:0 0 32px #000b;border-radius:12px;z-index:1}
+.seatDesk .deskReturn{position:absolute;top:10px;right:53px;min-height:34px;color:#ffdd96;font-size:12px}
+@media(max-height:740px),(max-width:1100px){
+ .seatDesk .deskData>p{display:none}
+ .seatDesk .deskData table{margin-bottom:0}
+ .seatDesk .deskData .entry{flex-grow:1}
+ .seatDesk .segKey span{font-size:11px}
+ .seatDesk .refBox>div{gap:2px}
+ .seatDesk [data-copy]{padding:4px 6px}
+ .seatDesk .deskReturn{top:10px;padding:5px}
+ .seatDesk .deskCharts>svg{height:29dvh}
+}
+@media(max-height:620px){
+ #tierDialog:has(.seatDesk){--gap:4px;--pad:10px}
+ .seatDesk .deskCharts>svg{height:146px}
+ .seatDesk .deskCharts>p:last-of-type,.seatDesk .refBox p{display:none}
+ .seatDesk .refBox>strong{display:none}
+ .seatDesk .refBox{padding:2px 6px}
+ #tierBody .deskData .entry,.seatDesk :is(td,th){padding:2px 0}
+}
+.deskCharts details[open]{margin:0}
+.seatDesk .deskCharts>svg{flex:1 1 0;min-height:140px}
+.seatDesk .deskCharts>h3:first-child{padding-right:130px}
+.seatDesk .deskData>p{font-size:clamp(12px,1.5dvh,13px)}
