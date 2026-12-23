@@ -287,3 +287,36 @@ body:has(.launch){overflow:hidden}
 @keyframes absorbGate{from{opacity:.75;transform:scale(2)}45%{opacity:.16;transform:scale(.85)}75%{opacity:.35;transform:scale(.68)}100%{opacity:.98;transform:scale(1.3)}}
 
 .offscreen *{animation-play-state:paused!important}
+
+svg.xi,#metrics svg.xi,.chart svg.xi{
+ display:inline-block;width:1.14em;height:1.14em;vertical-align:-.19em;
+ flex:none;fill:none;stroke:currentColor;stroke-width:1.85;
+ stroke-linecap:round;stroke-linejoin:round;pointer-events:none;
+ color:var(--g);margin:0 .38em 0 0;letter-spacing:normal
+}
+nav a,.xiLabel,.xcontrols label,.part button{white-space:nowrap}
+nav .xi,header .line .xi,button .xi,.route .xi{color:inherit}
+.xslider .xiLabel{font-size:inherit;text-align:left}
+.xslider .xiLabel .xi,.weightTitle .xi{width:1.35em;height:1.35em;vertical-align:-.28em}
+.dex .xi,.mergeSources>div+div .xi,.quoteCard .xi,#metrics .box:last-child .xi{color:#86d6ff}
+.xresult .xi,.xi.xi-pie,.xi.xi-gift,.xi.xi-diamond,#step2 .xi,.xi.xi-lock{color:#ffda83}
+@media(max-width:480px){
+ nav{gap:2px;font-size:clamp(11px,3.35vw,14px)}
+ nav .xi,#metrics svg.xi,.route .xi{width:1.04em;height:1.04em;margin-right:.24em}
+ .xslider input[type=number]{min-width:0;flex:1;max-width:55%}
+ .xcontrols .part h3{font-size:15px!important}
+ .xcontrols .part button{padding:7px;font-size:12px}
+ .xcontrols .weightTitle input[type=number]{width:23vw}
+ .route{gap:4px}
+ .route span{white-space:nowrap}
+ #dao .row h2{font-size:18px}
+ .row h2{font-size:18px}
+ .row:has(>h2){flex-wrap:wrap}
+}
+@media(max-width:370px){
+ header .line .xi{display:none}
+ #metrics .box>span{font-size:10px}
+ .xslider label,.xcontrols .weightTitle,.route span{font-size:12px}
+ .xcontrols .part h3{font-size:14px!important}
+ .route i{min-width:5px}
+}
