@@ -108,12 +108,12 @@ header #who{width:auto;margin:0;padding:6px 8px;font-size:14px;color:var(--g)}he
 @media(prefers-reduced-motion:reduce){.qtit i,.qpath>div:before{animation:none!important}}
 .feeFlow{margin:18px 0 0}
 .ffGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:16px 0 12px}
-.ffGrid svg{display:block;width:100%;padding:clamp(4px,1vw,14px);background:radial-gradient(ellipse at top,#10392d,transparent 72%),#041510;border:1px solid #284c41;border-radius:13px}
-.ffGrid svg+svg{background:radial-gradient(ellipse at top,#103140,transparent 72%),#041510}
+.ffGrid>svg{display:block;width:100%;padding:clamp(4px,1vw,14px);background:radial-gradient(ellipse at top,#10392d,transparent 72%),#041510;border:1px solid #284c41;border-radius:13px}
+.ffGrid>svg:last-child{background:radial-gradient(ellipse at top,#103140,transparent 72%),#041510}
 .ffPulse{stroke-dasharray:7 39;animation:feeCurrent 1.65s linear infinite}
 @keyframes feeCurrent{to{stroke-dashoffset:-46}}
 .feeFlow figcaption{font-size:14px;color:#b4cec3;line-height:1.7}
-@media(max-width:780px){.ffGrid{grid-template-columns:1fr;gap:12px;margin-inline:-5px}.ffGrid svg{max-width:490px;margin:auto}}
+@media(max-width:780px){.ffGrid{grid-template-columns:1fr;gap:12px;margin-inline:-5px}.ffGrid>svg{max-width:490px;margin:auto}}
 @media(prefers-reduced-motion:reduce){.ffPulse{animation:none}}
 .mergeSources{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;text-align:center;font-size:13px;color:#b9d6ce}
 .mergeSources>div{padding:9px 2px;border-radius:9px;background:#092920}
@@ -504,3 +504,29 @@ nav .xi,header .line .xi,button .xi,.route .xi{color:inherit}
  .loginLinks :is(a,summary){flex-direction:column;gap:3px;padding:0;font-size:clamp(11px,4.45cqi,13px)}
  .loginLinks svg{width:17px;height:17px}
 }
+
+.clubFees{grid-column:1/-1;display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(min-width:781px){.clubFees{grid-row:2}}
+.clubRole{--accent:#65fac2;background:linear-gradient(130deg,#0e3329,#071c17);border:1px solid #356d58;border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.clubRole+.clubRole{--accent:#ffda86;background:linear-gradient(130deg,#26291b,#101e18);border-color:#75643c}
+.roleLine{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:14px;color:#c8ded6;flex-wrap:wrap}
+.roleLine b,.roleLine output{color:var(--accent,#fff5cf);overflow-wrap:anywhere;font-weight:700}
+.clubRole .roleLine:first-child,.rolePay b{font-size:19px}
+.clubRole strong{font-size:16px;color:#fff9e7}
+.clubRole .xi{color:var(--accent)}
+.clubRole p,.clubNote{margin:0;font-size:13px;line-height:1.6;color:#bad0c7}
+.clubRole p,.toggleRole{margin-bottom:auto;padding-bottom:6px}
+.clubRole input[type=range]{width:100%;margin:0;height:27px;accent-color:var(--accent)}
+.clubRole input:disabled{opacity:.32;filter:grayscale(1)}
+.toggleRole{cursor:pointer;min-height:42px;color:#fff3cb}
+.toggleRole input{appearance:none;width:44px;height:25px;border-radius:20px;padding:3px;margin:0;border:1px solid #84958a;background:#3f4945;cursor:pointer}
+.toggleRole input:before{content:"";display:block;width:17px;height:17px;background:white;border-radius:50%}
+.toggleRole input:checked{background:#9d6916;border-color:#ffda86}
+.toggleRole input:checked:before{transform:translateX(19px)}
+.rolePay{border-top:1px solid #ffffff26;padding-top:9px;color:white}
+.clubNote{grid-column:1/-1;text-align:center}
+.clubNote a,.xresult a{display:inline-block;color:#ffdc96;font-size:13px;padding:6px}
+.xresult .roleLine{padding-top:9px;border-top:1px solid #ffffff20;margin-top:9px}
+#equation{text-align:left;font-size:12px;color:#b4cec3}
+#gameAmount,#clubShare{scroll-margin-top:220px}
+@media(max-width:780px){.clubFees{grid-template-columns:1fr;width:100%;max-width:490px;margin:auto}.clubRole{padding:13px}.clubRole .roleLine{font-size:13px}.clubRole .roleLine:first-child{font-size:17px}}
