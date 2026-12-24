@@ -485,8 +485,15 @@ nav .xi,header .line .xi,button .xi,.route .xi{color:inherit}
 .loginLinks :is(a,summary):is(:hover,:focus-visible){filter:brightness(1.13);color:#fff}
 .loginLinks :is(a,summary):active{transform:translateY(3px);box-shadow:var(--bevel),0 1px #714112,0 3px 5px #0006;color:white}
  .loginLinks :is(a,summary){font-size:14px;letter-spacing:0;gap:5px}
-#supportHint{display:none;grid-column:1/-1;grid-row:2;margin:6px 0 0;padding:9px 8px;border:1px solid #98713b;border-radius:8px;background:#092920;color:#fff2ce;font-size:13px;line-height:1.5;overflow-wrap:anywhere;text-align:center}
-.loginLinks details[open]+#supportHint{display:block}
+#supportHint{display:none;grid-column:1/-1;grid-row:2;grid-template-columns:repeat(3,minmax(0,1fr));gap:inherit;margin-top:6px}
+.loginLinks details[open]+#supportHint{display:grid}
+#supportHint :is(button,a){display:flex;align-items:center;justify-content:center;flex-direction:column;gap:4px;min-width:0;height:56px;padding:0 1px;border:1px solid #9b824a;border-radius:10px;box-shadow:inset 0 1px #c8ffea4d,0 3px #644416,0 5px 9px #0006;background:linear-gradient(#164535,#09231c);font:600 clamp(11px,3.8cqi,14px)/1.15 Arial,sans-serif;letter-spacing:0;color:#fff4d9;-webkit-text-fill-color:currentColor;opacity:1}
+#supportHint button:disabled{cursor:default}
+#supportHint svg{width:21px;height:21px;color:#63caff}
+#supportHint :nth-child(2) svg{color:#57ec8f}
+#supportHint :nth-child(3) svg{color:#63f2ce}
+#supportHint small{grid-column:1/-1;display:block;margin:6px 0 0;font:12px/1.5 Arial,sans-serif;color:#c4d8ca;letter-spacing:0}
+#supportHint small:before,#supportHint small:after{display:none}
 @media(max-width:430px){.loginLinks :is(a,summary){font-size:13px;gap:4px;padding:0 1px}.loginLinks svg{width:17px;height:17px}}
 @media(max-width:350px),(max-height:525px) and (max-width:700px){.loginLinks :is(a,summary){flex-direction:column;gap:3px;font-size:12px}}
 @media(max-height:790px) and (min-height:526px){#login{width:min(94%,680px,max(340px,calc((100svh - 402px)*2.33)))}}
