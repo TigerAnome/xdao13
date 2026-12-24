@@ -565,3 +565,18 @@ nav .xi,header .line .xi,button .xi,.route .xi{color:inherit}
  .shareInfo .xi{margin-right:4px}
  .shareMark{display:inline-grid;text-indent:0;margin-left:4px;vertical-align:middle}
 }
+
+#incomeSteps{margin:10px 0 16px;padding:0;border:none;background:none}
+#incomeSteps summary{display:inline-flex;align-items:center;gap:12px;padding:10px 24px;cursor:pointer;list-style:none;background:linear-gradient(110deg,#e8ba6b,#fff1ba,#eabe71);border:1px solid #ffebaa;border-radius:24px;box-shadow:0 3px #815a27,0 4px 12px #0004;color:#10221b;font:bold 15px/1.4 sans-serif}
+#incomeSteps summary::-webkit-details-marker{display:none}
+#incomeSteps summary:after{content:"";width:7px;height:7px;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg)}
+#incomeSteps[open] summary:after{transform:translateY(2px) rotate(225deg)}
+#incomeMath{margin-top:16px;padding:14px;background:#061c17;border:1px solid #325846;border-radius:12px;text-align:left;font-size:14px;line-height:1.7;overflow-wrap:anywhere}
+#incomeMath h4{font-size:15px;color:#6ef5ba;margin:15px 0 5px;border-top:1px solid #315247;padding-top:14px}
+#incomeMath h4:first-child{border:0;padding:0;margin-top:0}
+#incomeMath p{font-size:14px;line-height:1.75;color:#d2e4db;margin:7px 0}
+#incomeMath b{color:#ffe1a0}
+#incomeMath .mathNote{background:#132e24;border-radius:8px;padding:10px;font-size:13px}
+.mathFlow{display:flex;align-items:center;justify-content:space-between;text-align:center;font-size:13px;gap:5px;padding:10px 0}
+.mathFlow b{display:block;color:#73f7bd!important}
+.mathFlow i{font-style:normal;white-space:nowrap;color:#83cdad}
