@@ -549,3 +549,19 @@ nav .xi,header .line .xi,button .xi,.route .xi{color:inherit}
 .commissionTotal strong{display:block;color:#ffda86;font-size:clamp(24px,8cqi,34px);overflow-wrap:anywhere}
 @media(max-width:780px){.clubFees{width:100%;max-width:490px;margin:auto}}
 @media(prefers-reduced-motion:reduce){.commissionWire .pulse{animation:none}}
+
+.xcontrols .weightTitle{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:8px}
+.weightTitle .shareInfo{background:none;border:0;padding:0;margin:0;min-width:0}
+.shareInfo summary{display:flex;align-items:center;gap:6px;cursor:pointer;list-style:none;min-height:42px;line-height:1.55;color:#ecfff6}
+.shareInfo summary::-webkit-details-marker{display:none}
+.shareInfo .xi{flex:none;margin:0}
+.shareMark{display:grid;place-items:center;flex:none;width:19px;height:19px;border-radius:50%;border:1.5px solid #ffda86;color:#ffda86;font:bold 14px/1 Arial}
+.shareInfo[open] .shareMark,.shareInfo summary:hover .shareMark{color:#16261d;background:#ffda86}
+.shareInfo #shareDefinition{padding:10px 12px;margin:6px 0 0;border-left:2px solid #ffda86;background:#ffda8610;border-radius:0 8px 8px 0;font-size:13px;color:#ffebc3;line-height:1.65}
+.weightTitle>div{white-space:nowrap;align-self:start}
+@media(max-width:460px){.shareInfo summary{font-size:13px;gap:4px}.xcontrols .weightTitle{gap:5px}.xcontrols .weightTitle input[type=number]{width:70px}}
+@media(max-width:460px){
+ .weightTitle .shareInfo summary{display:block;padding-left:22px;text-indent:-22px;text-wrap:balance;color:#ecfff6}
+ .shareInfo .xi{margin-right:4px}
+ .shareMark{display:inline-grid;text-indent:0;margin-left:4px;vertical-align:middle}
+}
