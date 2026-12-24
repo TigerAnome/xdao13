@@ -203,8 +203,7 @@ main:has(#login){position:relative;isolation:isolate;overflow:hidden}
 
 #root.launch{pointer-events:none;touch-action:none;transform-origin:var(--aimX) var(--aimY);--rushTime:.34s}
 #root.launch.diving{animation:portalDive var(--rushTime) cubic-bezier(.35,.04,.74,.35) both}
-body:has(.launch){overflow:hidden}
-.launch .sanctum *,.launch .sanctum:after{animation-play-state:paused!important}
+body:has(.launch.diving){overflow:hidden}
 .launch.diving:after,.arrival:after{content:"";pointer-events:none;z-index:9999;position:absolute;inset:0;background:radial-gradient(circle at var(--aimX) var(--aimY),#fffce1,#cbffe2 48%,#4ea686);animation:intoLight var(--rushTime) linear both}
 .arrival:after{position:fixed;background:radial-gradient(circle,#fffce1,#cbffe2 48%,#4ea686);animation:fromLight .32s ease-out both}
 @keyframes portalDive{from{transform:translate(0,0) scale(1)}to{transform:translate(var(--panX),var(--panY)) scale(8)}}
