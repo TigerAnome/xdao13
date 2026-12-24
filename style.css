@@ -580,3 +580,8 @@ nav .xi,header .line .xi,button .xi,.route .xi{color:inherit}
 .mathFlow{display:flex;align-items:center;justify-content:space-between;text-align:center;font-size:13px;gap:5px;padding:10px 0}
 .mathFlow b{display:block;color:#73f7bd!important}
 .mathFlow i{font-style:normal;white-space:nowrap;color:#83cdad}
+#incomeMath .groupBudget{margin:12px 0 4px;text-align:center;padding:15px 8px;background:radial-gradient(ellipse at top,#1c513d,#0a2921 80%);border:1px solid #477e63;border-radius:12px;color:#effff8;font-weight:600}
+#incomeMath .fivePlayers{display:flex;justify-content:center;gap:7px;margin-bottom:8px}
+#incomeMath .fivePlayers svg{width:23px;height:23px;color:#71f9be;margin:0}
+#incomeMath .perPlayer{display:block;font:700 clamp(30px,9vw,44px)/1.3 Arial,sans-serif;letter-spacing:-.02em;color:#ffda85;margin:3px 0}
+#incomeMath .groupBudget>div:last-child{font-size:13px;color:#c1dacc;font-weight:400}
