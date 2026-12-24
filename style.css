@@ -467,11 +467,22 @@ nav .xi,header .line .xi,button .xi,.route .xi{color:inherit}
 .seatDesk .deskCharts>h3:first-child{padding-right:130px}
 .seatDesk .deskData>p{font-size:clamp(12px,1.5dvh,13px)}
 
-.loginLinks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:390px;margin:12px auto 0;position:relative;z-index:4}
-.loginLinks a,.loginLinks summary{box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;background:linear-gradient(#11392e,#09221c);border:1px solid #487c64;border-radius:9px;box-shadow:inset 0 1px #ffffff12,0 2px 5px #0003;font-weight:600;font-size:14px;cursor:pointer;color:#fff2ce;text-decoration:none}
+.loginLinks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:12px;max-width:390px;margin:14px auto 4px;position:relative;z-index:4}
+.loginLinks details{min-width:0;margin:0;padding:0;border:0;background:none}
+.loginLinks a,.loginLinks summary{
+ box-sizing:border-box;display:flex;align-items:center;justify-content:center;width:100%;height:52px;margin:0;padding:0 4px;gap:8px;list-style:none;
+ background:linear-gradient(175deg,#24624c,#104334 45%,#0b3228 51%,#092a22 86%,#174a38) padding-box,
+ linear-gradient(115deg,#a36b25,#fff1b7 16%,#bd7e2e 32%,#fff1b7 54%,#bc7b22 80%,#ffdf91) border-box;
+ border:2px solid transparent;border-radius:11px;
+ --bevel:inset 0 1px 0 #fff9cf99,inset 0 3px 4px #80ffc82e,inset 0 -3px 4px #0008;
+ box-shadow:var(--bevel),0 1px #e0b65e,0 3px #81501c,0 4px #40270d,0 8px 12px #0008;
+ font:700 15px/1 Arial,"PingFang SC",sans-serif;letter-spacing:1px;white-space:nowrap;cursor:pointer;color:#fff2ce;text-decoration:none;text-shadow:0 2px 2px #00130d;
+ transition:transform .12s,box-shadow .12s,filter .12s;-webkit-tap-highlight-color:transparent
+}
 .loginLinks summary::-webkit-details-marker{display:none}
-.loginLinks svg{width:19px;height:19px;color:#71efbb}
-.loginLinks a:first-child svg{color:#f7d78e}
-.loginLinks :is(a,summary):is(:hover,:focus-visible,:active){border-color:#ffdb86;color:white;background:#164337}
+.loginLinks svg{flex:none;width:20px;height:20px;color:#ffdb88;filter:drop-shadow(0 1px 1px #00150e)}
+.loginLinks :is(a,summary):is(:hover,:focus-visible){filter:brightness(1.13);color:#fff}
+.loginLinks :is(a,summary):active{transform:translateY(3px);box-shadow:var(--bevel),0 1px #714112,0 3px 5px #0006;color:white}
+@media(max-width:355px){.loginLinks :is(a,summary){gap:5px;font-size:14px;letter-spacing:0}}
 @media(max-height:790px) and (min-height:526px){#login{width:min(94%,680px,max(340px,calc((100svh - 402px)*2.33)))}}
 @media(max-height:790px){.loginLinks{margin-top:8px;gap:8px}}
