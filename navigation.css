@@ -1,5 +1,5 @@
-header .brand{flex-direction:column;align-items:flex-start;gap:3px;flex:none}
-header .brand strong{display:flex;font:inherit}
+header .brand{gap:3px!important;flex-direction:column;align-items:flex-start;flex:none}
+header .brand strong{display:flex;font:inherit;margin:0;letter-spacing:inherit}
 #sections{position:relative;font:normal 600 12px/1.2 system-ui,sans-serif;letter-spacing:0}
 #sections summary{display:flex;align-items:center;justify-content:center;gap:5px;min-height:28px;padding:0 7px;list-style:none;cursor:pointer;color:#78f8be;background:#103327;border:1px solid #347659;border-radius:8px}
 #sections summary::-webkit-details-marker{display:none}
