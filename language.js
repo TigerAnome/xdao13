@@ -7,6 +7,8 @@ words['是否确认退出？']=['Sign out?','ログアウトしますか？','�
 words['取消']=['Cancel','キャンセル','취소','Hủy','ยกเลิก','Batal','Batal','Отмена'];
 words['确认退出']=['Sign out','ログアウト','로그아웃','Đăng xuất','ออกจากระบบ','Log keluar','Keluar','Выйти'];
 Object.assign(traditional,{'确':'確','认':'認'});
+words['PoB 交易引擎介绍 ↗']=['PoB engine guide ↗','PoB 取引エンジン ↗','PoB 거래 엔진 안내 ↗','Cơ chế PoB ↗','กลไก PoB ↗','Panduan PoB ↗','Panduan PoB ↗','Механизм PoB ↗'];
+traditional['绍']='紹';
 const locales=['en','ja','ko','vi','th','ms','id','ru','zh-HK','zh-CN'];
 const names=['English','日本語','한국어','Tiếng Việt','ไทย','Bahasa Melayu','Bahasa Indonesia','Русский','繁體中文','简体中文'];
 const key='xdao13.language';
