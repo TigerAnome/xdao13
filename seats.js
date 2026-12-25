@@ -54,6 +54,17 @@ else (()=>{
  }
  fields.forEach(el=>{el.oninput=render;el.onchange=()=>{el.value=read(el);render()}});
  $('reset').onclick=()=>{fields.forEach(el=>el.value=el.defaultValue);render()};
- if(document.referrer && new URL(document.referrer).origin===location.origin && history.length>1)$('back').onclick=e=>{e.preventDefault();history.back()};
+if(document.referrer && history.length>1){
+  const from=new URL(document.referrer);
+  if(from.origin===location.origin && ['/', '/index.html'].includes(from.pathname)){
+    for(const link of document.querySelectorAll('header .brand,#back')){
+      link.onclick=e=>{e.preventDefault();history.back()};
+    }
+  }
+}
+ document.querySelector('a[href="#income"]').onclick=e=>{
+   e.preventDefault();
+   $('income').scrollIntoView();
+ };
  render();
 })();
