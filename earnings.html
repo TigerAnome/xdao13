@@ -5,7 +5,6 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>一图看懂收益</title>
 <link rel="icon" href="./x13-192.png">
-<link rel="preload" as="image" href="./earnings-0.webp" fetchpriority="high">
 <link rel="stylesheet" href="./language.css?v=4">
 <style>
 *{box-sizing:border-box}body{margin:0;background:#030917;color:#edfff6;font:15px/1.3 system-ui,sans-serif}
@@ -14,28 +13,63 @@ header>div{display:flex;align-items:center;max-width:1024px;margin:auto;min-heig
 header a{display:flex;align-items:center;color:#66f4ae;text-decoration:none;min-height:40px}
 .brand{gap:7px;color:#ffda84;font-weight:750;letter-spacing:.5px;font-size:17px}
 #back{font-size:14px;text-align:right}
-#hd{border:1px solid #3b8266;border-radius:8px;font:bold 13px system-ui;padding:0 9px;min-height:34px}
-main{margin:auto;max-width:1024px;background:#060e1d}
-main img{display:block;width:100%;height:auto;cursor:zoom-in}
+main{margin:auto;max-width:1024px;container-type:inline-size}
 @media(max-width:420px){header>div{gap:4px;padding-inline:8px}header>div>#x13Lang{margin-right:0}#back{font-size:12px}}
 @media(max-width:355px){.brand span{display:none}}
 </style>
+<link rel="stylesheet" href="./guide.css?v=1">
 <script defer src="./locales.js?v=1"></script>
-<script defer src="./language.js?v=poster1"></script>
+<script defer src="./seat-words.js?v=rules1"></script>
+<script defer src="./guide-words.js?v=1"></script>
+<script defer src="./language.js?v=guide1"></script>
 </head>
 <body>
-<header><div><a class="brand" href="./index.html?v=poster1"><img src="./x13-192.png" alt="" width="32" height="32"><span>XDAO13</span></a>
-<a id="hd" href="./earnings.jpg" aria-label="HD · 1024 × 4096">HD ↗</a>
-<a id="back" href="./index.html?v=poster1">← 返回成员中心</a></div></header>
-<main lang="zh-CN">
-<a href="./earnings.jpg" aria-label="XDAO13 · HD · 1024 × 4096">
-<img src="./earnings-0.webp" width="1024" height="336" fetchpriority="high" alt="XDAO13 成员（俱乐部主理人兼推广人）复合收益精算，美元示例">
-<img src="./earnings-336.webp" width="1024" height="912" alt="01 前提条件与双重身份模型。全网 100 家俱乐部，每家日流水 100,000 美元，手续费 5,000 美元。自持 1 家，推广 1 家。">
-<img src="./earnings-1248.webp" width="1024" height="852" loading="lazy" decoding="async" alt="02 手续费分配。基金会运营 20%，全网分红 18%，主理人 14%，国库 12%，主理人平分、Tapeup 蓄水池、对战抽奖各 10%，XDAO13 和网体推广人各 3%。">
-<img src="./earnings-2100.webp" width="1024" height="932" loading="lazy" decoding="async" alt="03 每日收益构成。成员分成约 1,153.85，主理人佣金 700，平分 500，分红 300，推广佣金 150，推广分红 300。">
-<img src="./earnings-3032.webp" width="1024" height="384" loading="lazy" decoding="async" alt="双重身份示例，每日约 3,103.85 美元，30 天约 93,115.38 美元。">
-<img src="./earnings-3416.webp" width="1024" height="680" loading="lazy" decoding="async" alt="04 口径对比与规则解析。兼任推广人示例每天增加 450 美元。仅供内部研讨。">
-</a>
+<header><div><a class="brand" href="./index.html?v=guide1"><img src="./x13-192.png" alt="" width="32" height="32"><span>XDAO13</span></a>
+
+<a id="back" href="./index.html?v=guide1">← 返回成员中心</a></div></header>
+<main>
+<div class="hero">
+<svg viewBox="0 0 1024 300" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="neon"><stop stop-color="#26ffff"/><stop offset="1" stop-color="#ba54ff"/></linearGradient></defs>
+<path d="M160 38H68L37 75V222L68 259H157M866 38H956L987 75V222L956 259H866" stroke="url(#neon)" stroke-width="8"/>
+<path d="M160 50H75L51 80V216L75 247H157M866 50H949L973 80V216L949 247H866M174 14H850L868 38L850 64H174L156 38ZM166 234H858L874 259L858 283H166L150 259Z" stroke="url(#neon)" stroke-width="2.5"/>
+<path d="M102 30L118 10M120 30L136 10M138 30L154 10M922 30L906 10M904 30L888 10M886 30L870 10" stroke="url(#neon)" stroke-width="6" opacity=".5"/></svg>
+<b>全网 100 家俱乐部 · 13 名成员</b><h1>XDAO13 <span>主理人兼推广人收益测算</span></h1>
+<p><span>手续费分配与收益构成</span> · 5% · USD</p>
+<small>XNOME.XYZ　/　<span>主理人兼推广人</span></small></div>
+<section><h2><b>01</b><span>前提条件与双重身份</span><small>13 × 10 − 30 = 100</small></h2><div class="pad">
+<div class="flow">
+<article><i aria-hidden="true" style="background-position:15.064102564102564% 16.50485436893204%"></i><h3>全网俱乐部</h3><strong>100</strong><p>13 × 10 − 30</p><small>XDAO13</small></article>
+<div class="arrow">→</div>
+<article class="lit"><i aria-hidden="true" style="background-position:50% 16.50485436893204%"></i><h3>单家日流水</h3><strong>$100,000</strong><small>$5,000 × 20</small><b>USD</b></article>
+<div class="arrow">→<small>5%</small></div>
+<article><i aria-hidden="true" style="background-position:84.72222222222221% 16.50485436893204%"></i><h3>单家日手续费</h3><strong>$5,000</strong><small>$100,000 × 5%</small></article>
+</div>
+<div class="two">
+<article><i aria-hidden="true" style="background-position:25.427350427350426% 58.495145631067956%"></i><h3>双重身份</h3><strong><span>俱乐部主理人</span> + <span>网体推广人</span></strong></article>
+<article><i aria-hidden="true" style="background-position:74.57264957264957% 58.495145631067956%"></i><h3>测算条件</h3><strong><span>自营一家</span> + <span>推广一家</span></strong></article></div>
+<aside><p>每席目标 10 家，全网目标 130 家。假设 30 家未达成，按 100 家运营。默认每席自营 1 家、推广计佣 1 家。</p><p>示例中的 5,000 美元是手续费。用同额资金完成 10 万美元流水需要周转 20 次，不保证能实现。</p></aside></div></section>
+<section><h2><b>02</b><span>5% 手续费分配明细</span><small>100% = $5,000</small></h2><div class="pad">
+<div class="chart"><div class="plot"><svg aria-hidden="true" viewBox="0 0 100 100"><path fill="#b257ff" stroke="#b257ff" stroke-width=".48" fill-opacity=".85" d="M50.518,17.004A33 33 0 0 1 81.221,39.311L67.91,43.658A19 19 0 0 0 50.497,31.007Z"/><path fill="#19e5ef" stroke="#19e5ef" stroke-width=".48" fill-opacity=".85" d="M81.541,40.297A33 33 0 0 1 72.965,73.698L63.364,63.505A19 19 0 0 0 68.218,44.604Z"/><path fill="#ffc544" stroke="#ffc544" stroke-width=".48" fill-opacity=".85" d="M72.209,74.408A33 33 0 0 1 46.379,82.801L48.113,68.906A19 19 0 0 0 62.639,64.186Z"/><path fill="#24c9b6" stroke="#24c9b6" stroke-width=".48" fill-opacity=".85" d="M45.35,82.671A33 33 0 0 1 24.907,71.432L35.682,62.49A19 19 0 0 0 47.126,68.781Z"/><path fill="#ff478d" stroke="#ff478d" stroke-width=".48" fill-opacity=".85" d="M24.246,70.633A33 33 0 0 1 17.102,52.589L31.075,51.689A19 19 0 0 0 35.048,61.724Z"/><path fill="#2cec87" stroke="#2cec87" stroke-width=".48" fill-opacity=".85" d="M17.037,51.555A33 33 0 0 1 21.863,32.758L33.697,40.243A19 19 0 0 0 31.013,50.696Z"/><path fill="#489bff" stroke="#489bff" stroke-width=".48" fill-opacity=".85" d="M22.418,31.882A33 33 0 0 1 37.371,19.512L42.546,32.523A19 19 0 0 0 34.23,39.403Z"/><path fill="#ff8b51" stroke="#ff8b51" stroke-width=".48" fill-opacity=".85" d="M38.335,19.13A33 33 0 0 1 43.308,17.686L45.952,31.436A19 19 0 0 0 43.47,32.157Z"/><path fill="#f563b2" stroke="#f563b2" stroke-width=".48" fill-opacity=".85" d="M44.326,17.491A33 33 0 0 1 49.482,17.004L49.503,31.007A19 19 0 0 0 46.93,31.25Z"/><path fill="none" stroke="#b257ff" stroke-width=".45" d="M67.046,26.539L71.16,20.875L75.52 17.439999999999998"/><path fill="none" stroke="#19e5ef" stroke-width=".45" d="M78.089,57.212L84.869,58.953L86.08 59.68"/><path fill="none" stroke="#ffc544" stroke-width=".45" d="M58.961,77.581L61.125,84.238L63.2 86.96"/><path fill="none" stroke="#24c9b6" stroke-width=".45" d="M36.029,75.413L32.657,81.547L31.52 85.2"/><path fill="none" stroke="#ff478d" stroke-width=".45" d="M23.036,60.676L16.528,63.252L13.92 64.96000000000001"/><path fill="none" stroke="#2cec87" stroke-width=".45" d="M21.911,42.788L15.131,41.047L13.92 40.32"/><path fill="none" stroke="#489bff" stroke-width=".45" d="M31.515,27.655L27.053,22.262L22.72 22.72"/><path fill="none" stroke="#ff8b51" stroke-width=".45" d="M41.909,22.151L39.956,15.429L35.04 13.04"/><path fill="none" stroke="#f563b2" stroke-width=".45" d="M47.271,21.129L46.612,14.16L47.36 9.52"/></svg><div class="ring"><div><span>手续费</span><b>5%</b>$5,000</div></div><b style="--c:#b257ff;left:79%;top:13%">20%</b><b style="--c:#19e5ef;left:91%;top:61%">18%</b><b style="--c:#ffc544;left:65%;top:92%">14%</b><b style="--c:#24c9b6;left:29%;top:90%">12%</b><b style="--c:#ff478d;left:9%;top:67%">10%</b><b style="--c:#2cec87;left:9%;top:39%">10%</b><b style="--c:#489bff;left:19%;top:19%">10%</b><b style="--c:#ff8b51;left:33%;top:8%">3%</b><b style="--c:#f563b2;left:47%;top:4%">3%</b></div>
+<table><thead><tr><th>分配对象</th><th>占手续费</th><th>占流水</th></tr></thead><tbody>
+<tr><td><i style="background:#b257ff"></i><span>基金会运营</span></td><td>20%</td><td>1.00%</td></tr><tr><td><i style="background:#19e5ef"></i><span>全网分红池</span></td><td>18%</td><td>0.90%</td></tr><tr><td><i style="background:#ffc544"></i><span>俱乐部主理人</span></td><td>14%</td><td>0.70%</td></tr><tr><td><i style="background:#24c9b6"></i><span>国库</span></td><td>12%</td><td>0.60%</td></tr><tr><td><i style="background:#ff478d"></i><span>主理人平分</span></td><td>10%</td><td>0.50%</td></tr><tr><td><i style="background:#2cec87"></i><span>Tapeup 蓄水池</span></td><td>10%</td><td>0.50%</td></tr><tr><td><i style="background:#489bff"></i><span>全网对战抽奖池</span></td><td>10%</td><td>0.50%</td></tr><tr><td><i style="background:#ff8b51"></i><span>XDAO13</span></td><td>3%</td><td>0.15%</td></tr><tr><td><i style="background:#f563b2"></i><span>网体推广人</span></td><td>3%</td><td>0.15%</td></tr>
+<tr><th>合计</th><th>100%</th><th>5.00%</th></tr></tbody></table></div>
+<aside><b>全网分红池</b> · 18% × 5% = 0.9%<p><span>主理人分红</span> 0.3% + <span>推广人分红</span> 0.3% + <span>持币分红</span> 0.3%</p><p>三项均为流水的 0.3%，已含在 0.9% 内。持币分红取决于持仓。</p></aside></div></section>
+<section><h2><b>03</b><span>双重身份每日收益</span><small>USD</small></h2><div class="pad">
+<div class="pool"><div class="line"><h3>① <span>席位分成</span> · 0.15%<small>100 × $5,000 × 3% = $15,000</small></h3><strong>$1,153.85</strong></div>
+<div class="steps"><div><span>每日席位池</span><b>$15,000</b></div>→<div><span>均分</span><b>30% ÷ 13<br>≈ $346.15</b></div>+<div><span>加权</span><b>70% × 1/13<br>≈ $807.69</b></div>≈<div><span>每席每日分成</span><b>$1,153.85</b></div></div>
+<p>按贡献相同估算每席平均值，权重为 1/13。实际分配取决于贡献和推广归属。</p></div>
+<div class="group"><h3><span>席位与主理人</span> · $2,653.85</h3><div class="three"><article style="--tone:#ffcb55"><h3>② <span>自营主理人</span> 0.7%</h3><strong>$700</strong><div>5,000 × 14% = 700</div><small><span>自营一家</span></small></article><article style="--tone:#bd88ff"><h3>③ <span>主理人平分</span> 0.5%</h3><strong>$500</strong><div>(100 × 5,000 × 10%) ÷ 100 = 500</div><small><span>全体主理人均分</span></small></article><article style="--tone:#ff75b0"><h3>④ <span>主理人分红</span> 0.3%</h3><strong>$300</strong><div>(100 × 5,000 × 6%) ÷ 100 = 300</div><small><span>主理人分红</span></small></article></div></div>
+<div class="group pink"><h3><span>推广人增量</span> · +$450</h3><div class="two"><article style="--tone:#ffa958"><h3>⑤ <span>推广佣金</span> 0.15%</h3><strong>$150</strong><div>5,000 × 3% = 150</div><small><span>推广一家</span></small></article><article style="--tone:#50e7ca"><h3>⑥ <span>推广人分红</span> 0.3%</h3><strong>$300</strong><div>(100 × 5,000 × 6%) ÷ 100 = 300</div><small><span>推广人分红</span></small></article></div></div>
+<div class="summary"><div><h3>每日收益构成</h3><div class="bar"><div style="--tone:#52edff;flex:1153.8461538461538">①</div><div style="--tone:#ffcb55;flex:700">②</div><div style="--tone:#bd88ff;flex:500">③</div><div style="--tone:#ff75b0;flex:300">④</div><div style="--tone:#ffa958;flex:150">⑤</div><div style="--tone:#50e7ca;flex:300">⑥</div></div><p>1,153.85 + 700 + 500 + 300 + 150 + 300</p></div>
+<article class="lit"><h3>每日合计</h3><strong>$3,103.85</strong><span>每月合计</span><b>$93,115.38</b></article></div>
+<aside><b>每月合计</b>　($15,000 ÷ 13 + $1,950) × 30 ≈ $93,115.38<p>按未舍入的日收益计算 30 天。</p></aside></div></section>
+<section><h2><b>04</b><span>身份对比与规则解析</span><small>USD</small></h2><div class="pad">
+<div class="two notes">
+<article><h3>① <span>双重身份</span></h3><p><span>席位与主理人</span> $2,653.85 + <span>推广人增量</span> $450 ≈ $3,103.85</p><b>+$13,500 / <span>每月</span></b></article>
+<article><h3>② <span>全网分红池</span></h3><p><span>主理人分红</span> $300 + <span>推广人分红</span> $300</p><b>$600 / <span>每日</span></b></article>
+<article><h3>③ <span>推广佣金</span></h3><p>$100,000 × 0.15% = $150</p><p>2 × $150 = $300</p><p>推广佣金按计佣家数均摊，推广人分红按人数均分。</p></article>
+<article><h3>④ <span>身份对比</span></h3><p><span>席位与主理人</span> · $79,615.38</p><p><span>双重身份</span> · $93,115.38</p><b>+16.96% / <span>每月</span></b></article></div></div></section>
+<footer><p>按 30 天估算，未扣成本，不含 DEX 和持币分红。仅作模拟，不保证收益。</p><small>XNOME.XYZ　·　<span>内部研讨用</span></small></footer>
 </main>
 <script>
 if(document.referrer && history.length>1){

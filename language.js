@@ -126,6 +126,7 @@ trigger.onclick=()=>expand(menu.hidden);
 document.addEventListener('pointerdown',e=>{if(!picker.contains(e.target))expand(false)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!menu.hidden){expand(false);trigger.focus()}});
 window.addEventListener('resize',()=>expand(false));
+window.addEventListener('pageshow',event=>{if(event.persisted){try{const saved=localStorage.getItem(key);if(saved!==lang&&locales.includes(saved)){lang=saved;apply()}}catch{}}});
 window.addEventListener('storage',e=>{if(e.key===key){lang=locales.includes(e.newValue)?e.newValue:'en';apply()}});
 apply();
 })();
