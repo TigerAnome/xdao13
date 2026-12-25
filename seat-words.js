@@ -531,3 +531,10 @@ Object.assign(window.x13LocaleData.words,{
  ]
 });
 Object.assign(window.x13LocaleData.traditional,{"红": "紅", "达": "達", "择": "擇", "献": "獻", "标": "標", "权": "權", "际": "際", "页": "頁", "时": "時", "于": "於", "设": "設", "乐": "樂", "额": "額", "证": "證", "万": "萬", "转": "轉", "从": "從", "叠": "疊", "占": "佔", "佣": "傭", "广": "廣", "战": "戰", "与": "與", "体": "體", "对": "對", "归": "歸", "会": "會", "独": "獨", "实": "實", "续": "續", "内": "內", "测": "測", "复": "復", "运": "運", "选": "選", "决": "決", "仅": "僅", "项": "項", "拟": "擬", "为": "為", "贡": "貢", "摊": "攤", "认": "認", "币": "幣", "条": "條", "两": "兩", "奖": "獎", "资": "資", "数": "數", "计": "計", "现": "現", "员": "員", "单": "單", "费": "費", "营": "營", "属": "屬", "总": "總", "网": "網", "仓": "倉", "细": "細"});
+Object.assign(window.x13LocaleData.words,{
+"计算方法":["Calculation","計算方法","계산 방법","Cách tính","วิธีคำนวณ","Cara pengiraan","Cara menghitung","Расчёт"],
+"关闭":["Close","閉じる","닫기","Đóng","ปิด","Tutup","Tutup","Закрыть"],
+"主理人平分池":["Shared club lead pool","運営者均等配分枠","운영자 균등 배분 풀","Quỹ chia đều cho chủ CLB","กองกลางเจ้าของคลับ","Dana bersama ketua kelab","Dana bersama pengelola","Общий пул глав клубов"],
+"自营俱乐部日流水":["Daily volume of one managed club","直営クラブ1店の日次取引高","직영 클럽 한 곳의 일 거래량","Doanh số ngày của 1 CLB tự quản","ยอดต่อวันของคลับที่ดูแลเอง 1 แห่ง","Jumlah harian satu kelab sendiri","Volume harian satu klub sendiri","Дневной оборот одного своего клуба"],
+"按未舍入的日收益计算 30 天。":["30 days using the unrounded daily amount.","丸める前の日額で30日分を計算します。","반올림 전 일일 금액으로 30일을 계산합니다.","Tính 30 ngày theo số tiền ngày chưa làm tròn.","คิด 30 วันจากยอดรายวันก่อนปัดเศษ","30 hari berdasarkan amaun harian sebelum pembundaran.","30 hari berdasarkan nilai harian sebelum pembulatan.","За 30 дней по дневной сумме до округления."]
+});

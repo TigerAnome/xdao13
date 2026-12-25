@@ -33,12 +33,45 @@ else (()=>{
  document.addEventListener('click',e=>{const b=e.target.closest('[data-seat]');if(b)select(Number(b.dataset.seat),true)});
  const fields=['volume','paid','people'].map($);
  function read(el){return Math.max(+el.min,Math.min(+el.max,Math.floor(+el.value||0)))}
+ const guide=$('formulaGuide');
+ const step=(label,math)=>'<div class="ruleStep"><span>'+label+'</span><b>'+math+'</b></div>';
+ function explain(i){
+  const [v,p,h]=fields.map(read);
+  const {network,allocation,pool,equal,weighted,third,parts}=calculate(v,p,h);
+  const all=step('全网日流水',cash(v)+' × 100 = '+cash(network));
+  const dividend=all+step('全网分红池',cash(network)+' × 0.9% = '+cash(allocation[1]));
+  const steps=[
+    all+step('每日席位池',cash(network)+' × 0.15% = '+cash(pool))
+      +step('每席每日分成',cash(pool)+' × 30% ÷ 13 ≈ '+cash(equal)+'<br>'+cash(pool)+' × 70% × 1/13 ≈ '+cash(weighted))
+      +'<p>按贡献相同估算每席平均值，权重为 1/13。实际分配取决于贡献和推广归属。</p>',
+    step('自营俱乐部日流水',cash(v)+' × 1 = '+cash(v))+step('占流水','0.7%'),
+    all+step('主理人平分池',cash(network)+' × 0.5% = '+cash(allocation[4]))+step('俱乐部','100'),
+    dividend+step('主理人分红',cash(allocation[1])+' ÷ 3 = '+cash(third))+step('俱乐部','100'),
+    step('13 席推广计佣总家数',num(p))+step('推广佣金',cash(v)+' × '+p+' × 0.15% ≈ '+cash(v*p*.0015))+'<p>推广佣金按计佣家数均摊，推广人分红按人数均分。</p>',
+    dividend+step('推广人分红',cash(allocation[1])+' ÷ 3 = '+cash(third))+step('全网推广人数',num(h))
+  ];
+  const a=parts[i];
+  $('ruleTitle').textContent=labels[i];
+  $('ruleSteps').innerHTML=steps[i]+step('每日',formulaList(v,p,h,pool,allocation,third)[i]+' ≈ '+cash(a))
+    +step('每月','<span>每日</span> × 30 ≈ '+cash(a*30));
+  guide.showModal();
+ }
+ function formulaList(v,p,h,pool,allocation,third){
+  return [cash(pool)+' ÷ 13',cash(v)+' × 0.7%',cash(allocation[4])+' ÷ 100',cash(third)+' ÷ 100',cash(v)+' × '+p+' × 0.15% ÷ 13',cash(third)+' ÷ '+num(h)];
+ }
+ $('components').addEventListener('click',e=>{
+   const button=e.target.closest('[data-formula]');
+   if(button)explain(+button.dataset.formula);
+ });
+ guide.addEventListener('click',e=>{
+   if(e.target===guide)guide.close();
+ });
  function render(){
  const [v,p,h]=fields.map(read);
  const {network,fee,allocation,pool,equal,weighted,third,parts,day,month}=calculate(v,p,h);
  $('daily').textContent=cash(day);$('monthly').textContent=cash(month);
- const formulas=[cash(pool)+' ÷ 13',cash(v)+' × 0.7%',cash(allocation[4])+' ÷ 100',cash(third)+' ÷ 100',cash(v)+' × '+p+' × 0.15% ÷ 13',cash(third)+' ÷ '+num(h)];
- $('components').innerHTML=bar(parts)+table(['收益明细','每日','每月'],parts.map((a,i)=>row([dot(i)+'<span>'+labels[i]+'</span><em>'+formulas[i]+'</em>',cash(a),cash(a*30)])));
+ const formulas=formulaList(v,p,h,pool,allocation,third);
+ $('components').innerHTML=bar(parts)+table(['收益明细','每日','每月'],parts.map((a,i)=>row(['<button type="button" class="term" data-formula="'+i+'" aria-haspopup="dialog" aria-controls="formulaGuide">'+dot(i)+'<span>'+labels[i]+'</span><i aria-hidden="true">!</i></button><em>'+formulas[i]+'</em>',cash(a),cash(a*30)])));
  const alt=calculate(v,13,h);
  $('comparison').hidden=p===13;
  $('comparison').innerHTML='<span>仅 1 家计推广佣金时</span> · '+cash(alt.day)+' / <span>每日</span> · '+cash(alt.month)+' / <span>每月</span>';

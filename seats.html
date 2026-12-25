@@ -72,13 +72,29 @@ table,th,#roster table{font-size:12px}td em{font-size:11px}
 #roster th:first-child{width:25%}#roster th:nth-child(2){width:14%}
 #roster table{font-size:clamp(10px,3vw,13px)}#roster td,#roster th{padding-inline:2px}
 }
-#distribution table,#components table,#role table,#dividends table{table-layout:fixed}td:not(:first-child){white-space:normal;overflow-wrap:anywhere}#distribution th:first-child{width:33%}#distribution th:nth-child(2),#distribution th:nth-child(3){width:18%}#components th:first-child{width:44%}#income{scroll-margin-top:10px}#roster button{overflow-wrap:anywhere}</style>
+#distribution table,#components table,#role table,#dividends table{table-layout:fixed}td:not(:first-child){white-space:normal;overflow-wrap:anywhere}#distribution th:first-child{width:33%}#distribution th:nth-child(2),#distribution th:nth-child(3){width:18%}#components th:first-child{width:44%}#income{scroll-margin-top:10px}#roster button{overflow-wrap:anywhere}.term{display:flex;align-items:center;line-height:1.3;text-align:left;background:transparent;border:0;padding:0;min-height:32px;width:100%;gap:5px}
+.term .dot{flex:none;margin-right:0}
+.term i{flex:none;display:grid;place-items:center;width:17px;height:17px;border:1px solid #5dcda1;color:var(--mint);font:bold 12px Arial;border-radius:50%;background:#123c31}
+.term:hover i,.term:focus-visible i{background:var(--mint);color:#061c13}
+#formulaGuide{width:min(420px,92vw);max-height:85vh;max-height:85dvh;overflow:auto;overscroll-behavior:contain;padding:0;background:#0a211b;color:#f0fff8;border:1px solid #407d66;border-radius:18px;box-shadow:0 20px 70px #0009}
+#formulaGuide::backdrop{background:#010806bf;backdrop-filter:blur(4px)}
+#formulaGuide form{padding:20px}
+#formulaGuide h2{margin:6px 0}
+.ruleStep{padding:10px 0;border-bottom:1px solid var(--line)}
+.ruleStep>span{display:block;color:var(--muted);font-size:13px}
+.ruleStep b{font-size:16px;font-variant-numeric:tabular-nums}
+.ruleStep:nth-last-child(-n+2) b{color:var(--gold)}
+#formulaGuide p{font-size:13px;color:var(--muted);margin-top:10px}
+#formulaGuide button{width:100%;margin-top:16px;color:#042419;background:var(--mint);font-weight:bold;min-height:44px}
+body:has(#formulaGuide[open]){overflow:hidden}
+</style>
 <link rel="stylesheet" href="./language.css?v=4">
 <script defer src="./locales.js?v=1"></script>
-<script defer src="./seat-words.js?v=2"></script>
+<script defer src="./seat-words.js?v=rules1"></script>
 <script defer src="./language.js?v=4"></script>
-<script defer src="./seats.js?v=return1"></script>
+<script defer src="./seats.js?v=rules1"></script>
 <body>
+<dialog id="formulaGuide" aria-labelledby="ruleTitle"><form method="dialog"><small>计算方法</small><h2 id="ruleTitle"></h2><div id="ruleSteps"></div><p>按未舍入的日收益计算 30 天。</p><button autofocus>关闭</button></form></dialog>
 <header><div><a class="brand" href="./index.html?v=return1"><img src="./x13-192.png" alt="">XDAO13</a><a id="back" href="./index.html?v=return1">← 返回成员中心</a></div></header>
 <main>
 <div class="mast"><small>XDAO13　/　USD</small><h1>十三席收益测算</h1><p><span>实际运营</span>　13 × 10 − 30 = 100 <span>家俱乐部</span><br><span>达成率</span>　76.92%</p></div>
