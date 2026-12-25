@@ -1,8 +1,8 @@
 (() => {
 'use strict';
 const {words, traditional, flags}=window.x13LocaleData;
-const locales=['en','ja','ko','vi','th','ms','id','ru','zh-HK'];
-const names=['English','日本語','한국어','Tiếng Việt','ไทย','Bahasa Melayu','Bahasa Indonesia','Русский','繁體中文'];
+const locales=['en','ja','ko','vi','th','ms','id','ru','zh-HK','zh-CN'];
+const names=['English','日本語','한국어','Tiếng Việt','ไทย','Bahasa Melayu','Bahasa Indonesia','Русский','繁體中文','简体中文'];
 const key='xdao13.language';
 let lang='en';
 try {const prev=localStorage.getItem(key);if(locales.includes(prev)) lang=prev} catch {}
@@ -10,6 +10,7 @@ const chinese=/[\u3400-\u9fff]/;
 const pattern=new RegExp(Object.keys(words).sort((a,b)=>b.length-a.length).map(s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|'),'gu');
 function translate(s){
  if(!chinese.test(s)&&!Object.hasOwn(words,s.trim()))return s;
+ if(lang==='zh-CN')return s;
  if(lang==='zh-HK')return s.replace(/对战/g,'對戰').replace(/钱包/g,'錢包').replace(/账户/g,'帳戶').replace(/绑定/g,'綁定').replace(/登录/g,'登入').replace(/数据/g,'數據').replace(/用户/g,'用戶').replace(/链接/g,'連結').replace(/信息/g,'資訊').replace(/分红/g,'分紅').replace(/后/g,'後').replace(/里/g,'裡').replace(/[\u3400-\u9fff]/g,c=>traditional[c]||c);
  const i=locales.indexOf(lang),k=s.trim();
  if(Object.hasOwn(words,k))return s.replace(k,()=>words[k][i]);
@@ -27,7 +28,9 @@ const menu=document.createElement('div');
 trigger.type='button';trigger.setAttribute('aria-controls','x13Options');
 menu.id='x13Options';menu.hidden=true;
 picker.append(trigger,menu);
-function flag(i){return '<svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="#fff"/>'+flags[(i+1)%flags.length]+'</svg>'}
+function flag(i){
+ if(locales[i]==='zh-CN')return '<svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="#d9212d"/><text x="50" y="52" text-anchor="middle" dominant-baseline="central" style="fill:white;stroke:none;font:700 66px sans-serif;letter-spacing:0">简</text></svg>';
+ return '<svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="#fff"/>'+flags[(i+1)%flags.length]+'</svg>'}
 function expand(open){
  menu.hidden=!open;trigger.setAttribute('aria-expanded',String(open));
  if(open){
@@ -94,7 +97,7 @@ function apply(){
  [...menu.children].forEach((b,j)=>b.setAttribute('aria-pressed',String(b.lang===lang)));
  expand(false);locate();localize(document.body);observe();
 }
-for(const j of [8,0,1,2,3,4,5,6,7]){
+for(const j of [8,9,0,1,2,3,4,5,6,7]){
  const b=document.createElement('button');
  b.type='button';b.lang=locales[j];b.innerHTML=flag(j)+'<span>'+names[j]+'</span>';
  b.onclick=()=>{lang=locales[j];try{localStorage.setItem(key,lang)}catch{}apply();trigger.focus({preventScroll:true})};
