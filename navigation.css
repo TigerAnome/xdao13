@@ -1,7 +1,10 @@
-header .brand{gap:3px!important;flex-direction:column;align-items:flex-start;flex:none}
-header .brand strong{display:flex;font:inherit;margin:0;letter-spacing:inherit}
+header:has(#sections){flex-wrap:nowrap;align-items:center;gap:16px}
+header:has(#sections) .brand{display:flex;align-items:center;gap:10px;font:700 19px/1 Arial,sans-serif;letter-spacing:2px;color:#ffdb86;flex:none}
+header .brand img{display:block;width:38px;height:auto;border-radius:50%}
+header:has(#sections) .line{margin-left:auto;min-width:0;justify-content:flex-end}
+header:has(#sections) .daoJump{min-height:40px;justify-content:center}
 #sections{position:relative;font:normal 600 12px/1.2 system-ui,sans-serif;letter-spacing:0}
-#sections summary{display:flex;align-items:center;justify-content:center;gap:5px;min-height:28px;padding:0 7px;list-style:none;cursor:pointer;color:#78f8be;background:#103327;border:1px solid #347659;border-radius:8px}
+#sections summary{display:flex;align-items:center;justify-content:center;gap:5px;min-height:40px;padding:0 7px;list-style:none;cursor:pointer;color:#78f8be;background:#103327;border:1px solid #347659;border-radius:8px}
 #sections summary::-webkit-details-marker{display:none}
 #sections summary:hover,#sections[open] summary{background:#1b513e;border-color:#5af2af}
 #sections nav{position:absolute;top:calc(100% + 9px);left:0;display:grid;grid-template-columns:1fr;gap:3px;width:min(225px,90vw);padding:6px;max-height:calc(100dvh - 110px);overflow:auto;background:#081e17;border:1px solid #376854;border-radius:15px;box-shadow:0 14px 36px #0009;z-index:20}
@@ -9,12 +12,24 @@ header .brand strong{display:flex;font:inherit;margin:0;letter-spacing:inherit}
 #sections nav a svg{display:block;width:18px;height:18px;margin:0;color:#62f6b1;flex:none}
 #sections nav a:is(:focus-visible,:hover,:active){background:#174333;color:#71fbb7}
 @media(max-width:680px){
- header:has(#sections){padding-block:6px;gap:4px}
- header:has(#sections) .line{margin-left:auto;min-width:0;flex:1;justify-content:flex-end}
- header:has(#sections) .daoJump{white-space:normal;line-height:1.2;text-align:center;overflow-wrap:anywhere;min-width:0}
- header:has(#sections) #exit{flex:none;white-space:nowrap}
+ header:has(#sections){gap:8px;padding:7px 4%;min-height:54px}
+ header:has(#sections) .brand{font-size:16px;letter-spacing:1px;gap:6px}
+ header .brand img{width:32px}
+ header:has(#sections) .line{gap:6px}
+ header:has(#sections) #x13Lang{margin:0}
+ header:has(#sections) .daoJump{min-height:36px;padding:5px 8px;white-space:normal;line-height:1.2;text-align:center;overflow-wrap:anywhere;min-width:0}
+ #sections summary{min-height:36px}
 }
-@media(max-width:375px){
- header:has(#sections) #exit{font-size:0;padding:7px}
- header:has(#sections) #exit svg{display:block;width:16px;height:16px;margin:0}
+@media(max-width:520px){
+ header:has(#sections) .brand{font-size:13px;letter-spacing:0;gap:4px}
+ header:has(#sections) .brand img{width:28px}
+ #sections summary{font-size:0;width:36px;gap:0;padding:0}
+ #sections summary svg{width:18px;height:18px}
+ #sections nav{left:-36px;max-width:calc(96vw - 85px)}
+}
+@media(max-width:360px){
+ header:has(#sections){gap:4px;padding-inline:3%}
+ header:has(#sections) .line{gap:3px}
+ header:has(#sections) .daoJump{font-size:12px;padding-inline:5px}
+ #sections nav{left:-72px;max-width:80vw}
 }
