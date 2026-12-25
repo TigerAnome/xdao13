@@ -1,0 +1,111 @@
+(() => {
+'use strict';
+const {words, traditional, flags}=window.x13LocaleData;
+const locales=['en','ja','ko','vi','th','ms','id','ru','zh-HK','zh-CN'];
+const names=['English','日本語','한국어','Tiếng Việt','ไทย','Bahasa Melayu','Bahasa Indonesia','Русский','繁體中文','简体中文'];
+const key='xdao13.language';
+let lang='en';
+try {const prev=localStorage.getItem(key);if(locales.includes(prev)) lang=prev} catch {}
+const chinese=/[\u3400-\u9fff]/;
+const pattern=new RegExp(Object.keys(words).sort((a,b)=>b.length-a.length).map(s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|'),'gu');
+function translate(s){
+ if(lang==='zh-CN')return s;
+ if(!chinese.test(s)&&!Object.hasOwn(words,s.trim()))return s;
+ if(lang==='zh-HK')return s.replace(/对战/g,'對戰').replace(/钱包/g,'錢包').replace(/账户/g,'帳戶').replace(/绑定/g,'綁定').replace(/登录/g,'登入').replace(/数据/g,'數據').replace(/用户/g,'用戶').replace(/链接/g,'連結').replace(/信息/g,'資訊').replace(/分红/g,'分紅').replace(/后/g,'後').replace(/里/g,'裡').replace(/[\u3400-\u9fff]/g,c=>traditional[c]||c);
+ const i=locales.indexOf(lang),k=s.trim();
+ if(Object.hasOwn(words,k))return s.replace(k,()=>words[k][i]);
+ return s.replace(/([\d.]+) 万美元/g,(_,v)=>'$'+Math.round(v*10000).toLocaleString('en-US'))
+ .replace(/\$([\d.]+)(万|亿)/g,(_,v,u)=>'$'+Math.round(Number(v)*(u==='万'?1e4:1e8)).toLocaleString('en-US'))
+ .replace(pattern,k=>words[k][i]);
+}
+window.x13Translate=translate;
+const original=new WeakMap();
+const attrs=['aria-label','alt','title','placeholder'];
+const picker=document.createElement('div');
+picker.id='x13Lang';
+const trigger=document.createElement('button');
+const menu=document.createElement('div');
+trigger.type='button';trigger.setAttribute('aria-controls','x13Options');
+menu.id='x13Options';menu.hidden=true;
+picker.append(trigger,menu);
+const cn='<rect width="100" height="100" fill="#de2910"/><path fill="#ffde00" d="M30 17l5 14h15L38 40l5 14-13-9-13 9 5-14-12-9h15z"/><g fill="#ffde00"><circle cx="53" cy="16" r="3"/><circle cx="64" cy="28" r="3"/><circle cx="64" cy="44" r="3"/><circle cx="53" cy="56" r="3"/></g>';
+function flag(i){return '<svg viewBox="0 0 100 100" aria-hidden="true">'+(i===9?cn:flags[[1,2,3,4,5,6,7,8,0][i]])+'</svg>'}
+function expand(open){
+ menu.hidden=!open;trigger.setAttribute('aria-expanded',String(open));
+ if(open){
+  const pos=trigger.getBoundingClientRect();
+  menu.style.top=(pos.bottom+5)+'px';
+  menu.style.right=Math.max(8,innerWidth-pos.right)+'px';
+  menu.style.maxHeight=Math.max(110,innerHeight-pos.bottom-20)+'px';
+  const selected=menu.querySelector('[aria-pressed=true]');selected.focus({preventScroll:true});menu.scrollTop=Math.max(0,selected.offsetTop-menu.clientHeight/2);
+ }
+}
+function locate(){
+ const target=document.querySelector('header .line,header>div:not(.brand)');
+ if(!document.querySelector('header')){if(!picker.isConnected)document.body.append(picker);return}
+ if(target && picker.parentNode!==target){
+  expand(false);
+  target.insertBefore(picker,target.querySelector('#exit,#back'));
+ }
+}
+function localize(node){
+ if(node.nodeType===3){
+  const s=node.data,old=original.get(node);
+  if(!old&&!chinese.test(s)&&!Object.hasOwn(words,s.trim()))return;
+  const src=old&&old.out===s?old.src:s;
+  const out=translate(src);
+  original.set(node,{src,out});
+  if(s!==out)node.data=out;
+  return;
+ }
+ if(node.nodeType!==1||node===picker||node.matches('script,style,template,noscript,svg path,svg use,svg defs'))return;
+ for(const a of attrs){
+  const attr=node.getAttributeNode(a);
+  if(!attr)continue;
+  const old=original.get(attr),src=old&&old.out===attr.value?old.src:attr.value,out=translate(src);
+  original.set(attr,{src,out});
+  if(attr.value!==out)attr.value=out;
+ }
+ if(node.matches('a[href*="tapedog.xyz/eu-mint.html"]')){
+  const url=new URL(node.href);
+  url.searchParams.set('lang',lang.startsWith('zh')?'zh':['ja','ko','vi'].includes(lang)?lang:'en');
+  node.href=url.href;
+ }
+ for(const child of node.childNodes)localize(child);
+}
+function observe(){observer.observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:attrs})}
+const observer=new MutationObserver(records=>{
+ observer.disconnect();
+ try{
+  for(const r of records){
+   if(!r.target.isConnected||picker.contains(r.target)||r.target.closest?.('#pcb,.filament,.joinLines'))continue;
+   if(r.type==='childList'){for(const n of r.addedNodes)if(n.isConnected)localize(n)}
+   else localize(r.target);
+  }
+  locate();
+ }finally{observe()}
+});
+const title=document.title;
+function apply(){
+ observer.disconnect();
+ document.documentElement.lang=lang;
+ document.documentElement.style.setProperty('--self',JSON.stringify(translate('本人')));
+ document.title=translate(title);
+ const i=locales.indexOf(lang);
+ trigger.innerHTML=flag(i);trigger.setAttribute('aria-label',translate('语言')+' · '+names[i]);trigger.title=names[i];
+ [...menu.children].forEach((b,j)=>b.setAttribute('aria-pressed',String(b.lang===lang)));
+ expand(false);locate();localize(document.body);observe();
+}
+for(const j of [8,9,0,1,2,3,4,5,6,7]){
+ const b=document.createElement('button');
+ b.type='button';b.lang=locales[j];b.innerHTML=flag(j)+'<span>'+names[j]+'</span>';
+ b.onclick=()=>{lang=locales[j];try{localStorage.setItem(key,lang)}catch{}apply();trigger.focus({preventScroll:true})};
+ menu.append(b);
+}
+trigger.onclick=()=>expand(menu.hidden);
+document.addEventListener('pointerdown',e=>{if(!picker.contains(e.target))expand(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!menu.hidden){expand(false);trigger.focus()}});
+window.addEventListener('resize',()=>expand(false));
+window.addEventListener('storage',e=>{if(e.key===key){lang=locales.includes(e.newValue)?e.newValue:'en';apply()}});
+apply();
+})();

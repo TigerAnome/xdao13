@@ -1,0 +1,65 @@
+#x13Lang{position:relative;flex:none;line-height:1;letter-spacing:normal;font:14px/1.3 Arial,sans-serif}
+body>#x13Lang{position:fixed;z-index:99;top:max(12px,env(safe-area-inset-top));right:max(14px,env(safe-area-inset-right))}
+#x13Lang button{box-sizing:border-box;margin:0;cursor:pointer;background:none;border:0;padding:0;color:#ecfff6;font:inherit;display:flex;align-items:center;justify-content:center}
+#x13Lang>button{width:40px;height:42px}
+#x13Lang svg{display:block;border-radius:50%;width:28px;height:28px;box-shadow:0 0 0 1px #547764;flex:none}
+#x13Lang button:is(:hover,:focus-visible,[aria-expanded=true]) svg{box-shadow:0 0 0 2px #59f8ad}
+#x13Lang #x13Options{position:fixed;z-index:110;overflow:auto;overscroll-behavior:contain;min-width:210px;background:#081e17;border:1px solid #335f50;box-shadow:0 14px 42px #000a;border-radius:16px;padding:6px}
+#x13Options[hidden]{display:none!important}
+#x13Lang #x13Options button{width:100%;padding:9px 12px;gap:12px;min-height:42px;justify-content:start;border-radius:10px;white-space:nowrap}
+#x13Lang #x13Options svg{width:23px;height:23px}
+#x13Lang #x13Options button:is(:hover,[aria-pressed=true]){background:#143e2f;color:#59f8ad}
+#x13Options button[aria-pressed=true]:after{content:'✓';margin-left:auto}
+header .daoJump img{display:block;width:24px;height:24px;border-radius:50%;flex:none}
+header .daoJump{gap:7px;white-space:nowrap;align-items:center}
+header>div>#x13Lang{margin-left:auto;margin-right:12px}
+#tiers .member.own span:last-child::after{content:' · ' var(--self)}
+html:not(:lang(zh)) :is(.loginLinks a,.loginLinks summary){white-space:normal;letter-spacing:normal;line-height:1.15;font-size:14px}
+html:not(:lang(zh)) :is(.box,.entry,.row,.qpath section,.ffGrid>*,.roleLine>*,#tasks>*,.metricCycle,.mergeSources>*,.result,.two>*,.grid>*,.modes>*,.xresult,.xpool){min-width:0;overflow-wrap:anywhere}
+html:not(:lang(zh)) :is(.entry,.legend,.row,.xcontrols label,.qparts>*,.roleLine,.route,.ffGrid,.qflow,.clubHeader,.feeHead,.qfee,.summary span,#metrics span,.bandTitle,.xpool,.qtime,#tasks span){white-space:normal;letter-spacing:normal}
+html:not(:lang(zh)) :is(.entry,.row,.legend,.clubHeader,.feeHead,.result){flex-wrap:wrap;gap:8px}
+html:not(:lang(zh)) #metrics span{overflow-wrap:anywhere;line-height:1.3}
+html:not(:lang(zh)) .hero .cover{width:min(100%,420px);aspect-ratio:235/211!important;background-size:218.29787% auto!important;background-position:0 4.90566%!important;justify-self:center;mask-image:radial-gradient(ellipse closest-side,#000 74%,transparent 119%)}
+html:not(:lang(zh)) .hero{grid-template-columns:55% 45%}
+html:not(:lang(zh)) main>nav a{white-space:normal;display:grid;place-items:center;text-align:center;line-height:1.25;min-height:48px;align-self:stretch;padding:7px;overflow-wrap:anywhere}
+@media(max-width:1180px){
+ header:has(.daoJump){flex-wrap:wrap;gap:6px}
+ header nav{order:3;width:100%;justify-content:space-around}
+ header #who{display:none}
+ header .line{gap:6px}
+}
+@media(max-width:720px){
+ #x13Lang>button{width:34px;height:38px}
+ #x13Lang svg{width:24px;height:24px}
+ header .daoJump img{width:21px;height:21px}
+ header .daoJump{gap:4px}
+ header>div>#x13Lang{margin-right:6px}
+ html:not(:lang(zh)) header nav a{font-size:12px;text-align:center;line-height:1.25;white-space:normal}
+ html:not(:lang(zh)) header nav a svg,html:not(:lang(zh)) header #exit svg{display:none}
+ html:not(:lang(zh)) header nav{gap:6px;justify-content:space-between}
+ html:not(:lang(zh)) #login .loginLinks :is(a,summary){font-size:12px;gap:4px;overflow-wrap:anywhere}
+ html:not(:lang(zh)) #login .loginLinks svg{width:16px;height:16px}
+ html:not(:lang(zh)) #login .auth small{letter-spacing:1px}
+ html:not(:lang(zh)) header .line{gap:4px}
+ html:not(:lang(zh)) header :is(.daoJump,#exit){font-size:12px;padding:6px}
+ html:not(:lang(zh)) #tiers .member span:last-child{font-size:clamp(8px,2.25vw,11px);letter-spacing:-.2px}
+ #tiers .member.own span:last-child::after{content:var(--self);display:block}
+ html:not(:lang(zh)) .hero .cover{max-width:250px;align-self:center}
+ html:not(:lang(zh)) .hero h1{font-size:31px}
+ html:not(:lang(zh)) main>nav{grid-template-columns:repeat(2,minmax(0,1fr))}
+ html:not(:lang(zh)) :is(.grid,.two,.modes){grid-template-columns:minmax(0,1fr)}
+ html:not(:lang(zh)) .modes .art{width:46px}
+ html:not(:lang(zh)) #play h2{padding-right:43px}
+ html:not(:lang(zh)) :is(.media,table,label){overflow-wrap:anywhere}
+ html:not(:lang(zh)) table :is(td,th){padding-inline:3px}
+ html:not(:lang(zh)) .qflow{font-size:12px}
+ html:not(:lang(zh)) .bandTitle{white-space:nowrap}
+}
+@media(max-width:420px){
+ header:has(.daoJump) .brand{font-size:16px}
+ html:not(:lang(zh)) header #exit{font-size:0;padding:7px}
+ html:not(:lang(zh)) header #exit svg{display:block;width:16px;height:16px;margin:0}
+ header .brand:has(img){font-size:13px;letter-spacing:0;gap:4px}
+ header .brand img{width:28px}
+ #back{font-size:12px}
+}
