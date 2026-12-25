@@ -1,6 +1,8 @@
 (() => {
 'use strict';
 const {words, traditional, flags}=window.x13LocaleData;
+words['一图看懂收益']=['Earnings guide','収益図解','수익 도표','Sơ đồ thu nhập','ภาพรวมรายได้','Carta hasil','Bagan hasil','Схема дохода'];
+Object.assign(traditional,{'图':'圖','懂':'懂','收':'收','益':'益'});
 const locales=['en','ja','ko','vi','th','ms','id','ru','zh-HK','zh-CN'];
 const names=['English','日本語','한국어','Tiếng Việt','ไทย','Bahasa Melayu','Bahasa Indonesia','Русский','繁體中文','简体中文'];
 const key='xdao13.language';

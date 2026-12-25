@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>一图看懂收益</title>
+<link rel="icon" href="./x13-192.png">
+<link rel="preload" as="image" href="./earnings-0.webp" fetchpriority="high">
+<link rel="stylesheet" href="./language.css?v=4">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#030917;color:#edfff6;font:15px/1.3 system-ui,sans-serif}
+header{position:sticky;top:0;z-index:5;background:#051610;border-bottom:1px solid #275246;padding-top:env(safe-area-inset-top)}
+header>div{display:flex;align-items:center;max-width:1024px;margin:auto;min-height:56px;padding:5px 12px;gap:6px}
+header a{display:flex;align-items:center;color:#66f4ae;text-decoration:none;min-height:40px}
+.brand{gap:7px;color:#ffda84;font-weight:750;letter-spacing:.5px;font-size:17px}
+#back{font-size:14px;text-align:right}
+#hd{border:1px solid #3b8266;border-radius:8px;font:bold 13px system-ui;padding:0 9px;min-height:34px}
+main{margin:auto;max-width:1024px;background:#060e1d}
+main img{display:block;width:100%;height:auto;cursor:zoom-in}
+@media(max-width:420px){header>div{gap:4px;padding-inline:8px}header>div>#x13Lang{margin-right:0}#back{font-size:12px}}
+@media(max-width:355px){.brand span{display:none}}
+</style>
+<script defer src="./locales.js?v=1"></script>
+<script defer src="./language.js?v=poster1"></script>
+</head>
+<body>
+<header><div><a class="brand" href="./index.html?v=poster1"><img src="./x13-192.png" alt="" width="32" height="32"><span>XDAO13</span></a>
+<a id="hd" href="./earnings.jpg" aria-label="HD · 1024 × 4096">HD ↗</a>
+<a id="back" href="./index.html?v=poster1">← 返回成员中心</a></div></header>
+<main lang="zh-CN">
+<a href="./earnings.jpg" aria-label="XDAO13 · HD · 1024 × 4096">
+<img src="./earnings-0.webp" width="1024" height="336" fetchpriority="high" alt="XDAO13 成员（俱乐部主理人兼推广人）复合收益精算，美元示例">
+<img src="./earnings-336.webp" width="1024" height="912" alt="01 前提条件与双重身份模型。全网 100 家俱乐部，每家日流水 100,000 美元，手续费 5,000 美元。自持 1 家，推广 1 家。">
+<img src="./earnings-1248.webp" width="1024" height="852" loading="lazy" decoding="async" alt="02 手续费分配。基金会运营 20%，全网分红 18%，主理人 14%，国库 12%，主理人平分、Tapeup 蓄水池、对战抽奖各 10%，XDAO13 和网体推广人各 3%。">
+<img src="./earnings-2100.webp" width="1024" height="932" loading="lazy" decoding="async" alt="03 每日收益构成。成员分成约 1,153.85，主理人佣金 700，平分 500，分红 300，推广佣金 150，推广分红 300。">
+<img src="./earnings-3032.webp" width="1024" height="384" loading="lazy" decoding="async" alt="双重身份示例，每日约 3,103.85 美元，30 天约 93,115.38 美元。">
+<img src="./earnings-3416.webp" width="1024" height="680" loading="lazy" decoding="async" alt="04 口径对比与规则解析。兼任推广人示例每天增加 450 美元。仅供内部研讨。">
+</a>
+</main>
+<script>
+if(document.referrer && history.length>1){
+ const from=new URL(document.referrer);
+ if(from.origin===location.origin && ['/','/index.html'].includes(from.pathname)){
+  for(const a of document.querySelectorAll('.brand,#back')) a.onclick=e=>{e.preventDefault();history.back()};
+ }
+}
+</script>
+</body></html>
