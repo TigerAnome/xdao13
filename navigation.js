@@ -1,5 +1,7 @@
 (() => {
   const data = window.x13LocaleData;
+  data.words['十三席收益测算']= ["13-seat income calculator","13席の収益試算","13개 좌석 수익 계산","Ước tính thu nhập 13 ghế","ประมาณรายได้ 13 ที่นั่ง","Anggaran hasil 13 kerusi","Estimasi pendapatan 13 kursi","Расчёт дохода 13 участников"];
+  Object.assign(data.traditional,{'测':'測'});
   data.words['菜单'] = ['Menu','メニュー','메뉴','Menu','เมนู','Menu','Menu','Меню'];
   Object.assign(data.traditional, {'单':'單','菜':'菜'});
   function dismiss(event) {

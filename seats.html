@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>XDAO13 · Seat Calculator</title>
+<link rel="icon" href="./favicon.ico">
+<link rel="canonical" href="https://xdao13.xyz/seats.html">
+<style>
+*{box-sizing:border-box}
+html{scroll-padding-top:75px;color-scheme:dark;--mint:#59f8ad;--gold:#ffdb86;--muted:#acc9be;--line:#234a3d}
+body{margin:0;font:16px/1.75 Arial,"PingFang SC","Microsoft YaHei",sans-serif;background:radial-gradient(ellipse at 75% 0,#0b312a,transparent 720px),#030c0a;color:#f0fff8}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;background:linear-gradient(90deg,#5bffb50a 1px,transparent 1px),linear-gradient(#5bffb50a 1px,transparent 1px);background-size:52px 52px;z-index:-1}
+main,header>div,footer{width:min(1100px,92%);margin:auto}
+header{position:sticky;top:0;z-index:5;background:#04120ff2;border-bottom:1px solid var(--line);backdrop-filter:blur(12px)}
+header>div,footer,.brand,nav{display:flex;align-items:center;justify-content:space-between}
+header>div{height:62px}.brand{gap:10px;letter-spacing:2px;color:var(--gold);font-size:19px;font-weight:bold}.brand img{width:38px}
+a{color:var(--mint);text-decoration:none}a:hover{text-decoration:underline}
+main{padding:26px 0 50px;max-width:1040px;position:relative}
+body{line-height:1.55;font-size:15px;overflow-wrap:anywhere}
+header>div{gap:8px}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(24px,4vw,40px);line-height:1.2}h2{font-size:20px;line-height:1.3;margin-bottom:15px}
+h2 i,small{color:var(--mint);font:700 13px monospace;letter-spacing:1px}h2 i{margin-right:10px;border-right:1px solid #487465;padding-right:10px}
+p,label,th,summary{color:var(--muted);font-size:14px}p{margin:12px 0 0}strong,b,td{font-variant-numeric:tabular-nums}
+section,.mast{padding:clamp(15px,2.2vw,26px);border:1px solid #2a5245;border-radius:18px;background:linear-gradient(130deg,#102b23f5,#061711fa);min-width:0}
+.mast{background:linear-gradient(90deg,#051c15 4%,#061e17de 40%,#031b1270),url(council.webp) center 35%/cover;min-height:160px;display:flex;flex-direction:column;justify-content:center;gap:9px}
+.mast p{color:#ebfff4;margin:0;font-weight:bold}
+.cols,.pair,.strip,.inputs{display:grid;gap:14px}
+.cols{grid-template-columns:1fr 1fr;margin-top:14px}
+.pair{grid-template-columns:1fr 1fr;border-block:1px solid #38604e;padding:17px 0;margin:16px 0}
+.pair strong{display:block;color:var(--gold);font-size:clamp(23px,3.5vw,34px);line-height:1.4}
+.pair>div+div{border-left:1px solid #37634d;padding-left:14px}
+button,input{color:inherit;font:inherit;border:1px solid #39715a;background:#061d16;border-radius:10px;padding:9px;max-width:100%;min-width:0}
+button,summary{cursor:pointer}button:hover,button[aria-pressed=true]{color:var(--mint);border-color:var(--mint);background:#173e30}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--gold)}
+.inputs{grid-template-columns:repeat(3,minmax(0,1fr));margin:12px 0}
+.inputs label{display:flex;flex-direction:column;justify-content:space-between;gap:6px}
+input{width:100%;font-weight:bold;font-size:16px;color:var(--gold);height:44px}
+.flex{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.flex h2{margin:0}.flex button{padding:6px 13px;color:var(--mint);font-size:13px}
+.strip{grid-template-columns:repeat(7,minmax(0,1fr));gap:7px;margin:16px 0}
+.strip button{padding:7px 2px;display:grid;justify-items:center;gap:5px;font-size:12px;line-height:1.2}
+.face{display:block;border-radius:50%;width:42px;height:42px;background-size:168% auto;background-position:center 20%;border:1px solid #58806f}
+[aria-pressed=true] .face{border-color:var(--gold);box-shadow:0 0 10px #ffd76344}
+#selected{display:flex;align-items:center;gap:12px;font-size:21px}
+#selected .face{width:54px;height:54px;border-color:var(--gold)}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:10px 0 10px 6px;text-align:right;border-bottom:1px solid #26493e}
+th{font-weight:400;font-size:13px}
+th:first-child,td:first-child{padding-left:0;text-align:left}
+td:not(:first-child){white-space:nowrap}
+tfoot,td:last-child,.accent{color:var(--mint);font-weight:bold}
+td em{font:12px/1.4 Arial;color:#a1bfb3;display:block;margin-top:3px}
+.bar{display:flex;height:12px;overflow:hidden;border-radius:12px;margin:18px 0 8px}
+.dot{display:inline-block;border-radius:50%;width:8px;height:8px;margin-right:6px}
+.flow{display:grid;gap:10px;margin-top:15px}
+.flow div{background:#051a14;border-radius:12px;padding:12px;border-left:3px solid #448d72}
+.flow strong{color:var(--mint);display:block;font-size:20px}
+.flow p{margin-top:4px;font-size:13px}
+#roster tr.active{background:#16432f}#roster button{border:none;padding:6px;background:transparent;text-align:left;text-decoration:underline;text-decoration-color:#488266;text-underline-offset:4px}
+#roster{margin-top:14px}
+#roster table{table-layout:fixed}
+#roster th:first-child{width:28%}
+#roster th:nth-child(2){width:18%}
+#roster td{white-space:normal}
+@media(max-width:820px){.cols{grid-template-columns:1fr}.strip{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media(max-width:540px){
+header>div{height:54px;font-size:13px}.brand{font-size:14px;gap:4px;letter-spacing:0}.brand img{width:28px}
+main{padding-top:14px}.mast{min-height:140px}.strip{grid-template-columns:repeat(4,minmax(0,1fr))}
+table,th,#roster table{font-size:12px}td em{font-size:11px}
+.inputs{grid-template-columns:1fr 1fr}.inputs label:first-child{grid-column:1/-1}
+.pair{gap:8px}.pair strong{font-size:clamp(18px,5.5vw,25px)}
+#roster th:first-child{width:25%}#roster th:nth-child(2){width:14%}
+#roster table{font-size:clamp(10px,3vw,13px)}#roster td,#roster th{padding-inline:2px}
+}
+#distribution table,#components table,#role table,#dividends table{table-layout:fixed}td:not(:first-child){white-space:normal;overflow-wrap:anywhere}#distribution th:first-child{width:33%}#distribution th:nth-child(2),#distribution th:nth-child(3){width:18%}#components th:first-child{width:44%}#income{scroll-margin-top:10px}#roster button{overflow-wrap:anywhere}</style>
+<link rel="stylesheet" href="./language.css?v=4">
+<script defer src="./locales.js?v=1"></script>
+<script defer src="./seat-words.js"></script>
+<script defer src="./language.js?v=4"></script>
+<script defer src="./seats.js"></script>
+<body>
+<header><div><a class="brand" href="./"><img src="./x13-192.png" alt="">XDAO13</a><a id="back" href="./">← 返回成员中心</a></div></header>
+<main>
+<div class="mast"><small>XDAO13　/　USD</small><h1>十三席收益测算</h1><p>13 × 100 = 1,300 <span>家俱乐部</span></p></div>
+<div class="cols">
+<section><div class="flex"><h2><i>01</i>测算条件</h2><button id="reset">恢复示例</button></div>
+<div class="inputs">
+<label>单家日流水（USD）<input id="volume" type="number" inputmode="numeric" min="0" max="100000000" step="1" value="100000"></label>
+<label>每席计佣家数<input id="paid" type="number" inputmode="numeric" min="0" max="100" value="100"></label>
+<label>全网推广人数<input id="people" type="number" inputmode="numeric" min="13" max="100000000" value="1300"></label>
+</div>
+<p>每席发展 100 家，含自营 1 家。默认 100 家均计推广佣金。每人只领一份推广人均分。</p>
+<p>本页按俱乐部方案独立测算，不与成员中心的 DEX 示例叠加。</p><p>按 30 天估算，未扣成本，不含 DEX 和持币分红。仅作模拟，不保证收益。</p>
+</section>
+<section><h2><i>02</i>选择成员</h2><div class="strip" id="seats"></div><p>各席流水相同，贡献权重均为 1/13。</p></section>
+</div>
+<div class="cols">
+<section id="income"><div id="selected"></div>
+<div class="pair" aria-live="polite"><div><small>每日合计</small><strong id="daily"></strong></div><div><small>每月合计</small><strong id="monthly"></strong></div></div>
+<div id="components"></div><p id="comparison"></p>
+</section>
+<section><h2><i>03</i>从单家到全网</h2><div class="flow" id="flow"></div><p>席位池的 30% 均分，70% 按贡献分配。主理人两项均分按 1,300 家计算。</p><p>示例中的 5,000 美元是手续费。用同额资金完成 10 万美元流水需要周转 20 次，不保证能实现。</p></section>
+</div>
+<div class="cols">
+<section><h2><i>04</i>手续费的九项去向</h2><div id="distribution"></div></section>
+<section><h2><i>05</i>全网分红池</h2><div id="dividends"></div><p>三项均为流水的 0.3%，已含在 0.9% 内。持币分红取决于持仓。</p><div id="role"></div></section>
+</div>
+<section id="roster"><div class="flex"><h2><i>06</i>十三席明细</h2><a href="#income">↑ <span>收益明细</span></a></div><div id="totals"></div></section>
+</main></body></html>

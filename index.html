@@ -1,5 +1,8 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>XDAO13 · 成员中心</title>
 <style>
+#seatGuide{display:flex;align-items:center;gap:14px;border:1px solid #49836b;background:linear-gradient(105deg,#11372dfc,#061f17e0),url(./council.webp) center 40%/cover;padding:16px 20px;border-radius:16px;margin-top:20px;grid-column:1/-1;color:#ecfff6;font-size:18px;text-decoration:none}
+#seatGuide:hover{border-color:#63ffb4}
+#seatGuide img{border-radius:50%;width:40px}#seatGuide small{display:block;font:600 12px monospace;letter-spacing:1px;color:#ffdb86;margin-top:5px}#seatGuide span{margin-left:auto;color:#59f8ad;font-size:25px}
 #coreLogic{display:flex;align-items:center;gap:14px;padding:15px 20px;margin-top:28px;border:1px solid #388361;border-radius:16px;background:linear-gradient(110deg,#143c2e,#081812);color:#edfff6;text-decoration:none;font-size:19px;font-weight:bold}
 #coreLogic img{width:40px;height:40px;border-radius:50%}
 #coreLogic span{color:#59f8ad;font-size:25px;margin-left:auto}
@@ -30,7 +33,7 @@
 <link rel="preload" as="image" href="./council.webp" fetchpriority="high"><link rel="stylesheet" href="./style.css?v=seatfocus75"><link rel="stylesheet" href="./language.css?v=4">
 <script defer src="./locales.js?v=1"></script>
 <link rel="stylesheet" href="./navigation.css?v=4">
-<script defer src="./navigation.js?v=2"></script>
+<script defer src="./navigation.js?v=3"></script>
 <script defer src="./language.js?v=4"></script>
 <body>
 <svg id="pcb" aria-hidden="true"></svg>
@@ -137,11 +140,8 @@
 <div id="step2"><b>06</b><section><time>2027.06.25</time><h3><svg aria-hidden="true" focusable="false" class="xi xi-shield" viewBox="0 0 24 24"><use href="#ic-shield"/></svg>6 个月 · 保留资格</h3><p>累计真实手续费须达到 100 万美元。未达标自动取消资格，由候补成员递补。</p></section></div>
 <div id="step3"><b>12</b><section><time>2027.12.25</time><h3><svg aria-hidden="true" focusable="false" class="xi xi-diamond" viewBox="0 0 24 24"><use href="#ic-diamond"/></svg>12 个月 · NFT 归属</h3><p>按最终资格铸造并发放永久席位 NFT。达标并获确认的候补成员也可获得。</p></section></div>
 </div>
-<div class="qpay"><small><svg aria-hidden="true" focusable="false" class="xi xi-coins" viewBox="0 0 24 24"><use href="#ic-coins"/></svg>单席分配示例 · USD</small><h3>仅算 2,000 万美元 DEX 交易，您可分多少？</h3>
-<div class="qflow"><div>交易流水<b>2,000 万</b></div><i>5% →</i><div>手续费<b>100 万</b></div><i>30% →</i><div>XDAO 池<b>30 万</b></div></div>
-<div class="qsum"><span>假设您的贡献占 10%，预计合计</span><strong>$27,923.08</strong></div>
-<div class="qparts"><div>均分 · 9 万 ÷ 13 席<b>$6,923.08</b></div><div>加权 · 21 万 × 10%<b>$21,000.00</b></div></div>
-<p>这里只计算这笔流水对应的分配。若 13 席贡献相同，每席占约 7.69%，合计可分 $23,076.92。实际分配取决于全平台池子总额和您的综合贡献占比。</p></div></article>
+</article>
+<a href="./seats.html" id="seatGuide"><img src="./x13-192.png" alt=""><div><b>十三席收益测算</b><small>13 × 100 · USD</small></div><span aria-hidden="true">→</span></a>
 </section>
 <a id="coreLogic" href="./logic.html"><img src="./x13-192.png" alt="">平台核心逻辑<span aria-hidden="true">→</span></a>
 <section id="ecosystem"><small>ECOSYSTEM</small><h2><svg aria-hidden="true" focusable="false" class="xi xi-globe" viewBox="0 0 24 24"><use href="#ic-globe"/></svg>生态合作方</h2>
