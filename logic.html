@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>平台核心逻辑 · TapeXNOME | XDAO13</title>
+<meta name="description" content="从一局九路财神牌看懂三个游戏区、SBT、对战补贴、手续费分配、Tapeup DEX 与全网持币分红。">
+<link rel="icon" href="./favicon.ico">
+<link rel="canonical" href="https://xdao13.xyz/logic.html">
+<style>
+*{box-sizing:border-box}
+html{scroll-padding-top:75px;color-scheme:dark;--mint:#59f8ad;--gold:#ffdb86;--muted:#acc9be;--line:#234a3d}
+body{margin:0;font:16px/1.75 Arial,"PingFang SC","Microsoft YaHei",sans-serif;background:radial-gradient(ellipse at 75% 0,#0b312a,transparent 720px),#030c0a;color:#f0fff8}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;background:linear-gradient(90deg,#5bffb50a 1px,transparent 1px),linear-gradient(#5bffb50a 1px,transparent 1px);background-size:52px 52px;z-index:-1}
+main,header>div,footer{width:min(1100px,92%);margin:auto}
+header{position:sticky;top:0;z-index:5;background:#04120ff2;border-bottom:1px solid var(--line);backdrop-filter:blur(12px)}
+header>div,footer,.brand,nav{display:flex;align-items:center;justify-content:space-between}
+header>div{height:62px}.brand{gap:10px;letter-spacing:2px;color:var(--gold);font-size:19px;font-weight:bold}.brand img{width:38px}
+a{color:var(--mint);text-decoration:none}a:hover{text-decoration:underline}
+h1,h2,h3,p{margin:0}p{color:var(--muted)}b,strong{color:var(--gold)}strong{font-size:1.25em}
+.hero{display:grid;grid-template-columns:45% 55%;align-items:center;padding:46px 0 30px}
+small{color:var(--mint);font:bold 12px/1.5 monospace;letter-spacing:2px}
+h1{font-size:clamp(36px,5vw,62px);letter-spacing:.04em;line-height:1.35;margin:9px 0}
+.hero p{max-width:390px;padding-right:12px}
+.art{background-image:url(overview.webp);background-repeat:no-repeat;display:block;mask-image:radial-gradient(ellipse closest-side,#000 80%,transparent 117%);width:144px}
+.cover{width:100%;mask-image:linear-gradient(to right,transparent,#000 7%,#000 93%,transparent);position:relative}
+.cover:after{content:"";position:absolute;inset:0;background:linear-gradient(#09261ff0,transparent 9%,transparent 91%,#061b16)}
+nav{gap:8px;flex-wrap:wrap;margin-bottom:26px}nav a{flex:1;white-space:nowrap;text-align:center;border:1px solid var(--line);padding:9px 0;border-radius:10px;background:#092018;color:#d9ffec;font-size:15px}
+nav a:hover{border-color:var(--mint);color:var(--mint);text-decoration:none}
+section{border:1px solid var(--line);border-radius:22px;background:linear-gradient(120deg,#102820,#071612 75%);padding:28px;margin-bottom:18px;position:relative}
+h2{font-size:25px;line-height:1.45;margin-bottom:20px}h2 i{font:italic bold 22px Arial;color:var(--mint);border-right:1px solid #497962;padding-right:14px;margin-right:14px}
+h3{font-size:18px;margin-bottom:4px}
+.grid,.two,.modes{display:grid;gap:16px;grid-template-columns:repeat(3,1fr)}
+.two{grid-template-columns:1fr 1fr;align-items:center;gap:28px}
+.modes{grid-template-columns:160px repeat(3,1fr);align-items:center}
+.box,aside{padding:17px 20px;border-radius:14px;background:#04120fc9;border:1px solid #214338}
+.box p,aside p{font-size:15px}.box strong{display:block;font-size:24px;line-height:1.45;color:var(--mint);font-variant-numeric:tabular-nums}
+.media{display:flex;gap:18px;align-items:center}.media .art{flex:none;width:30%}
+label{display:flex;align-items:center;justify-content:space-between;gap:8px}output{color:var(--gold);font-size:21px;font-weight:bold}
+input{width:100%;accent-color:var(--mint);margin:12px 0 18px;cursor:pointer}
+.result{border-top:1px solid var(--line);padding-top:12px;display:flex;justify-content:space-between;align-items:center;gap:6px}
+.bar{display:flex;height:12px;border-radius:9px;overflow:hidden;margin:16px 0}.bar span{background:var(--c);width:var(--w)}
+table{width:100%;border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums}
+th,td{text-align:right;padding:9px 0;border-bottom:1px solid var(--line)}th{font-weight:400;color:var(--muted)}:is(td,th):first-child{text-align:left}td:first-child:before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:8px;background:var(--c)}
+.note{font-size:14px;color:#9fbdb2;margin-top:14px}
+.grid{margin:20px 0}
+aside{background:#103329;border-color:#30654e}aside b{color:var(--mint)}
+footer{padding:14px 0 42px;color:var(--muted);font-size:14px}
+@media(max-width:850px){.modes{grid-template-columns:1fr 1fr}.modes .art{margin:auto}.two{grid-template-columns:1fr;gap:16px}.media .art{width:122px}section{padding:20px}.box{padding:14px}.grid{gap:8px}.grid strong{font-size:20px}}
+@media(max-width:680px){header>div{height:54px;font-size:14px}.brand{font-size:16px}.brand img{width:32px}.hero{display:flex;flex-direction:column;padding:25px 0 18px;gap:14px}.hero>div{width:100%}.hero p{max-width:none;font-size:15px}.cover{max-width:510px}nav{display:grid;grid-template-columns:repeat(3,1fr);margin-bottom:16px}nav a{font-size:14px;padding:7px 0}h2{font-size:20px;margin-bottom:16px}h2 i{font-size:18px;margin-right:9px;padding-right:9px}section{padding:18px 15px;border-radius:16px}body{font-size:15px}.grid,.modes{grid-template-columns:1fr}.modes{gap:12px}.modes .art{position:absolute;right:16px;top:9px;width:56px}.modes article+article{border-top:1px solid var(--line);padding-top:10px}.media{gap:11px}.media .art{width:25%}.grid .box{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}.grid p{width:100%}.grid strong{font-size:19px}table{font-size:13px}aside{padding:14px}.result{font-size:14px}.result strong{font-size:19px}h3{font-size:16px}}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+</style>
+<header><div><a class="brand" href="./"><img src="x13-192.png" alt="">XDAO13</a><a href="./" id="back">← 返回成员中心</a></div></header>
+<main>
+<div class="hero"><div><small>TapeXNOME　/　九路财神牌</small><h1>平台核心逻辑</h1><p>一局牌结束，钱包里多了 50 枚 Xnome。它们从哪里来？挖矿额度用完后，还能参与分红吗？</p></div>
+<span role="img" aria-label="幸运狗与九宫格卡牌" class="art cover" style="aspect-ratio:513/211;background-size:100.00000% auto;background-position:0.00000% 4.90566%"></span>
+</div>
+<nav aria-label="章节"><a href="#play">三个游戏区</a><a href="#mine">游戏挖矿</a><a href="#fees">手续费分配</a><a href="#scale">全网测算</a><a href="#dex">交易与通缩</a><a href="#hold">持币分红</a></nav>
+<section id="play"><h2><i>01</i>三个游戏区</h2>
+<div class="modes"><span role="img" aria-label="奖杯" class="art " style="aspect-ratio:165/143;background-size:310.90909% auto;background-position:2.87356% 23.18737%"></span>
+<article><h3>免费区</h3><p>领取免费积分参加九宫格卡牌对战。每周排名前 10 的玩家共同瓜分 <b>100 至 300 美元</b>奖金。</p></article>
+<article><h3>游戏挖矿区</h3><p>充值加密资产参与对战。在有效额度内，平台按当时币价发放与手续费等值的 Xnome，<b>无需锁仓</b>。</p></article>
+<article><h3>好友对战区 · PVP</h3><p>邀请朋友单挑，暂不产币。按规划，未来该区全部手续费将按平台规则分配给 DAO 组织。</p></article></div></section>
+<section id="mine"><h2><i>02</i>准备 11U，如何获得 50 枚币？</h2>
+<div class="two"><div><div class="media"><span role="img" aria-label="SBT 钱包" class="art " style="aspect-ratio:175/151;background-size:293.14286% auto;background-position:4.43787% 37.83394%"></span>
+<div><h3>1U 铸造 SBT</h3><p>这枚游戏身份凭证永久绑定钱包，不可转让。只有铸造了 SBT 的地址才能参与挖矿。</p></div></div>
+<h3 style="margin-top:14px">10U 用于对战</h3><p>每个地址累计最多有 <b>10U 有效流水</b>，可一局或多局用完。达到上限后仍可付费对战，超出部分不再产币。</p></div>
+<div class="box"><label for="volume">累计有效流水<output id="v">10U</output></label><input id="volume" type="range" min="0" max="10" step="0.5" value="10">
+<label for="price">示例币价（美元 / 枚）<output id="p">$0.01</output></label><input id="price" type="range" min="1" max="10" value="1">
+<div class="result" aria-live="polite"><div>5% 手续费<strong id="fee">0.50U</strong></div>→<div>等值补贴<strong id="tokens">50 枚</strong></div></div>
+<p class="note" id="math">10U × 5% ÷ 0.01 = 50 枚</p></div></div>
+<p class="note">示例按 1U ≈ 1 美元、各局币价相同计算。补贴只对应有效流水的对战手续费，1U 铸造费单独支付。实际枚数按各局结算价计算。</p></section>
+<section id="fees"><h2><i>03</i>每 100 美元有效流水，收取 5 美元</h2>
+<div class="two"><div><div class="media"><span role="img" aria-label="国库宝箱" class="art " style="aspect-ratio:176/129;background-size:291.47727% auto;background-position:2.67062% 52.87846%"></span>
+<div><h3>推广体系和 DAO 共分 1 美元</h3><p>占手续费的 20%。另 80% 进入国库，由团队定期注入 Tapeup DEX 蓄水池。</p></div></div>
+<div class="bar" aria-hidden="true"><span style="--w:14%;--c:#ffdb86"></span><span style="--w:3%;--c:#75caff"></span><span style="--w:3%;--c:#cc98ff"></span><span style="--w:80%;--c:#59f8ad"></span></div>
+<p class="note">右列金额按 100 美元有效流水计算，四项比例合计 5%。</p></div>
+<table><thead><tr><th>分配对象</th><th>占流水</th><th>金额</th></tr></thead><tbody>
+<tr style="--c:#ffdb86"><td>所属幸运狗俱乐部主理人</td><td>0.7%</td><td>$0.70</td></tr>
+<tr style="--c:#75caff"><td>推广人</td><td>0.15%</td><td>$0.15</td></tr>
+<tr style="--c:#cc98ff"><td>DAO 公共资金池</td><td>0.15%</td><td>$0.15</td></tr>
+<tr style="--c:#59f8ad"><td>国库</td><td>4%</td><td>$4.00</td></tr></tbody></table></div></section>
+<section id="scale"><h2><i>04</i>全网 1,000 万美元有效流水</h2>
+<div class="media"><span role="img" aria-label="幸运狗俱乐部" class="art " style="aspect-ratio:188/146;background-size:272.87234% auto;background-position:3.38462% 67.26619%"></span>
+<div><h3>100 家俱乐部 × 每家 10 万美元</h3><p>假设所有参与地址都是新铸造地址，且每个地址都用满 10U 额度。将总有效流水除以 10U，得到 <b>100 万个地址</b>。</p></div></div>
+<div class="grid"><div class="box">SBT 铸造收入<strong>100 万美元</strong><p>100 万个地址 × 1U</p></div><div class="box">对战手续费<strong>50 万美元</strong><p>按 5% 收取，等值补贴</p></div><div class="box">其中进入国库<strong>40 万美元</strong><p>其余 10 万分给推广体系和 DAO</p></div></div>
+<aside><b>假设按发放原价回购全部产出</b><p>需要 50 万美元，国库资金还差 10 万美元。若用铸造收入补足，铸造收入还余 90 万美元，尚未扣除运营等成本。此项测算不代表净利润或回购承诺。</p></aside></section>
+<section id="dex"><h2><i>05</i>Tapeup DEX 如何交易？</h2>
+<div class="two"><div class="media"><span role="img" aria-label="Xnome 与 USDT 交易池" class="art " style="aspect-ratio:192/105;background-size:267.18750% auto;background-position:3.11526% 79.73445%"></span>
+<div><h3>Xnome / USDT</h3><p>按设计，流通币来自游戏挖矿，无预挖、无机构预留。卖出无需排队，成交价格取决于池内流动性与交易量。</p></div></div>
+<div class="box"><h3>买入 100 美元的示例</h3><div class="bar"><span style="--w:30%;--c:#ffdb86"></span><span style="--w:70%;--c:#59f8ad"></span></div><p><b>30 美元</b>即时成交，剩下 <b>70 美元</b> 在 60 天内线性成交。排队只改变已有买单的执行时间。</p></div></div>
+<p style="margin-top:18px"><b>单边通缩</b>　按设计，池内 Xnome 储备每天减少 1%。例如从 100 枚减至 99 枚，钱包中的 50 枚不受影响。池内 USDT 不会因此增加，通缩不保证币价上涨。</p></section>
+<section id="hold"><h2><i>06</i>额度用完，还能参与分红吗？</h2>
+<div class="media"><span role="img" aria-label="SBT 盾牌" class="art " style="aspect-ratio:176/184;background-size:291.47727% auto;background-position:3.56083% 96.67160%"></span>
+<div><h3>按项目规划，可以。</h3><p>只要<b>同一钱包保留 SBT，并持续持有 Xnome</b>，就可以继续参与全网持币分红，参与期限不设上限。10U 限制的是挖矿有效流水。</p><p class="note">实际分红以平台规则为准，金额和收益均不保证。</p></div></div></section>
+</main><footer><span>XDAO13 · 机制说明与示例测算</span><a href="#">回到顶部 ↑</a></footer>
+<script>
+const byId = id => document.getElementById(id);
+function calculate(){
+  const volume = Number(byId('volume').value);
+  const price = Number(byId('price').value)/100;
+  const fee = volume*0.05;
+  const tokens = Number((fee/price).toFixed(4));
+  byId('v').textContent = volume+'U';
+  byId('p').textContent = '$'+price.toFixed(2);
+  byId('fee').textContent = fee.toFixed(3).replace(/0$/, '')+'U';
+  byId('tokens').textContent = tokens+' 枚';
+  byId('math').textContent = volume+'U × 5% ÷ '+price.toFixed(2)+' ≈ '+tokens+' 枚';
+}
+for(const id of ['volume','price']) byId(id).addEventListener('input',calculate);
+calculate();
+for(const a of document.querySelectorAll('nav a,footer a')) a.onclick=e=>{e.preventDefault(); if(a.hash) document.querySelector(a.hash).scrollIntoView(); else scrollTo(0,0)};
+if(document.referrer && new URL(document.referrer).origin===location.origin && history.length>1){
+  byId('back').onclick = e => {e.preventDefault();history.back()};
+}
+</script></html>
