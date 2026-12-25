@@ -3,7 +3,7 @@ header:has(#sections) .brand{display:flex;align-items:center;gap:10px;font:700 1
 header .brand img{display:block;width:38px;height:auto;border-radius:50%}
 header:has(#sections) .line{margin-left:auto;min-width:0;justify-content:flex-end}
 header:has(#sections) .daoJump{min-height:40px;justify-content:center}
-#sections{position:relative;font:normal 600 12px/1.2 system-ui,sans-serif;letter-spacing:0}
+#sections{margin:0;position:relative;font:normal 600 12px/1.2 system-ui,sans-serif;letter-spacing:0}
 #sections summary{display:flex;align-items:center;justify-content:center;gap:5px;min-height:40px;padding:0 7px;list-style:none;cursor:pointer;color:#78f8be;background:#103327;border:1px solid #347659;border-radius:8px}
 #sections summary::-webkit-details-marker{display:none}
 #sections summary:hover,#sections[open] summary{background:#1b513e;border-color:#5af2af}
