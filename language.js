@@ -3,6 +3,10 @@
 const {words, traditional, flags}=window.x13LocaleData;
 words['一图看懂收益']=['Earnings guide','収益図解','수익 도표','Sơ đồ thu nhập','ภาพรวมรายได้','Carta hasil','Bagan hasil','Схема дохода'];
 Object.assign(traditional,{'图':'圖','懂':'懂','收':'收','益':'益'});
+words['是否确认退出？']=['Sign out?','ログアウトしますか？','로그아웃하시겠어요?','Bạn muốn đăng xuất?','ยืนยันการออกจากระบบหรือไม่','Log keluar?','Keluar dari akun?','Выйти из аккаунта?'];
+words['取消']=['Cancel','キャンセル','취소','Hủy','ยกเลิก','Batal','Batal','Отмена'];
+words['确认退出']=['Sign out','ログアウト','로그아웃','Đăng xuất','ออกจากระบบ','Log keluar','Keluar','Выйти'];
+Object.assign(traditional,{'确':'確','认':'認'});
 const locales=['en','ja','ko','vi','th','ms','id','ru','zh-HK','zh-CN'];
 const names=['English','日本語','한국어','Tiếng Việt','ไทย','Bahasa Melayu','Bahasa Indonesia','Русский','繁體中文','简体中文'];
 const key='xdao13.language';
