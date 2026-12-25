@@ -22,8 +22,7 @@ small{color:var(--mint);font:bold 12px/1.5 monospace;letter-spacing:2px}
 h1{font-size:clamp(36px,5vw,62px);letter-spacing:.04em;line-height:1.35;margin:9px 0}
 .hero p{max-width:390px;padding-right:12px}
 .art{background-image:url(overview.webp);background-repeat:no-repeat;display:block;mask-image:radial-gradient(ellipse closest-side,#000 80%,transparent 117%);width:144px}
-.cover{width:100%;mask-image:linear-gradient(to right,transparent,#000 7%,#000 93%,transparent);position:relative}
-.cover:after{content:"";position:absolute;inset:0;background:linear-gradient(#09261ff0,transparent 9%,transparent 91%,#061b16)}
+.council-banner{display:block;width:100%;height:auto;border-radius:15px;box-shadow:0 0 0 1px #b7a96077,0 10px 32px #00160f55}
 nav{gap:8px;flex-wrap:wrap;margin-bottom:26px}nav a{flex:1;white-space:nowrap;text-align:center;border:1px solid var(--line);padding:9px 0;border-radius:10px;background:#092018;color:#d9ffec;font-size:15px}
 nav a:hover{border-color:var(--mint);color:var(--mint);text-decoration:none}
 section{border:1px solid var(--line);border-radius:22px;background:linear-gradient(120deg,#102820,#071612 75%);padding:28px;margin-bottom:18px;position:relative}
@@ -46,7 +45,7 @@ th,td{text-align:right;padding:9px 0;border-bottom:1px solid var(--line)}th{font
 aside{background:#103329;border-color:#30654e}aside b{color:var(--mint)}
 footer{padding:14px 0 42px;color:var(--muted);font-size:14px}
 @media(max-width:850px){.modes{grid-template-columns:1fr 1fr}.modes .art{margin:auto}.two{grid-template-columns:1fr;gap:16px}.media .art{width:122px}section{padding:20px}.box{padding:14px}.grid{gap:8px}.grid strong{font-size:20px}}
-@media(max-width:680px){header>div{height:54px;font-size:14px}.brand{font-size:16px}.brand img{width:32px}.hero{display:flex;flex-direction:column;padding:25px 0 18px;gap:14px}.hero>div{width:100%}.hero p{max-width:none;font-size:15px}.cover{max-width:510px}nav{display:grid;grid-template-columns:repeat(3,1fr);margin-bottom:16px}nav a{font-size:14px;padding:7px 0}h2{font-size:20px;margin-bottom:16px}h2 i{font-size:18px;margin-right:9px;padding-right:9px}section{padding:18px 15px;border-radius:16px}body{font-size:15px}.grid,.modes{grid-template-columns:1fr}.modes{gap:12px}.modes .art{position:absolute;right:16px;top:9px;width:56px}.modes article+article{border-top:1px solid var(--line);padding-top:10px}.media{gap:11px}.media .art{width:25%}.grid .box{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}.grid p{width:100%}.grid strong{font-size:19px}table{font-size:13px}aside{padding:14px}.result{font-size:14px}.result strong{font-size:19px}h3{font-size:16px}}
+@media(max-width:680px){header>div{height:54px;font-size:14px}.brand{font-size:16px}.brand img{width:32px}.hero{display:flex;flex-direction:column;padding:25px 0 18px;gap:14px}.hero>div{width:100%}.hero p{max-width:none;font-size:15px}.council-banner{max-width:510px}nav{display:grid;grid-template-columns:repeat(3,1fr);margin-bottom:16px}nav a{font-size:14px;padding:7px 0}h2{font-size:20px;margin-bottom:16px}h2 i{font-size:18px;margin-right:9px;padding-right:9px}section{padding:18px 15px;border-radius:16px}body{font-size:15px}.grid,.modes{grid-template-columns:1fr}.modes{gap:12px}.modes .art{position:absolute;right:16px;top:9px;width:56px}.modes article+article{border-top:1px solid var(--line);padding-top:10px}.media{gap:11px}.media .art{width:25%}.grid .box{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}.grid p{width:100%}.grid strong{font-size:19px}table{font-size:13px}aside{padding:14px}.result{font-size:14px}.result strong{font-size:19px}h3{font-size:16px}}
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 .mintEU{display:inline-flex;align-items:center;gap:7px;vertical-align:middle;margin:4px 0;padding:6px 15px;min-height:40px;background:var(--mint);color:#041810;font-weight:700;border-radius:9px;white-space:nowrap;font-size:14px}
 .mintEU:is(:hover,:focus-visible){background:#97ffce;text-decoration:none;box-shadow:0 0 15px #59f8ad40}
@@ -57,7 +56,7 @@ footer{padding:14px 0 42px;color:var(--muted);font-size:14px}
 <header><div><a class="brand" href="./"><img src="x13-192.png" alt="">XDAO13</a><a href="./" id="back">← 返回成员中心</a></div></header>
 <main>
 <div class="hero"><div><small>TapeXNOME　/　九路财神牌</small><h1>平台核心逻辑</h1><p>一局牌结束，钱包里多了 50 枚 Xnome。它们从哪里来？挖矿额度用完后，还能参与分红吗？</p></div>
-<span role="img" aria-label="幸运狗与九宫格卡牌" class="art cover" style="aspect-ratio:513/211;background-size:100.00000% auto;background-position:0.00000% 4.90566%"></span>
+<img class="council-banner" src="./council.webp" alt="XDAO13 · Zodiac Council" fetchpriority="high">
 </div>
 <nav aria-label="章节"><a href="#play">三个游戏区</a><a href="#mine">游戏挖矿</a><a href="#fees">手续费分配</a><a href="#scale">全网测算</a><a href="#dex">交易与通缩</a><a href="#hold">持币分红</a></nav>
 <section id="play"><h2><i>01</i>三个游戏区</h2>
