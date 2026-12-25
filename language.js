@@ -31,13 +31,24 @@ picker.append(trigger,menu);
 function flag(i){
  if(locales[i]==='zh-CN')return '<svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="#d9212d"/><text x="50" y="52" text-anchor="middle" dominant-baseline="central" style="fill:white;stroke:none;font:700 66px sans-serif;letter-spacing:0">简</text></svg>';
  return '<svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="#fff"/>'+flags[(i+1)%flags.length]+'</svg>'}
+function positionMenu(){
+ if(menu.hidden)return;
+ const rect=picker.getBoundingClientRect(), view=window.visualViewport;
+ const width=Math.min(view?.width || innerWidth,document.documentElement.clientWidth);
+ const edge=(view?.offsetLeft || 0)+12;
+ const available=Math.max(0,width-24);
+ menu.style.maxWidth=available+'px';
+ const left=Math.max(edge,Math.min(rect.right-menu.offsetWidth,edge+available-menu.offsetWidth));
+ menu.style.left=(left-rect.left)+'px';
+ const bottom=(view?.offsetTop || 0)+(view?.height || innerHeight);
+ menu.style.maxHeight=Math.max(0,bottom-rect.bottom-20)+'px';
+}
+window.visualViewport?.addEventListener('resize',positionMenu);
+window.visualViewport?.addEventListener('scroll',positionMenu);
 function expand(open){
  menu.hidden=!open;trigger.setAttribute('aria-expanded',String(open));
  if(open){
-  const pos=trigger.getBoundingClientRect();
-  menu.style.top=(pos.bottom+5)+'px';
-  menu.style.right=Math.max(8,innerWidth-pos.right)+'px';
-  menu.style.maxHeight=Math.max(110,innerHeight-pos.bottom-20)+'px';
+  positionMenu();
   const selected=menu.querySelector('[aria-pressed=true]');selected.focus({preventScroll:true});menu.scrollTop=Math.max(0,selected.offsetTop-menu.clientHeight/2);
  }
 }
@@ -46,7 +57,7 @@ function locate(){
  if(!document.querySelector('header')){if(!picker.isConnected)document.body.append(picker);return}
  if(target && picker.parentNode!==target){
   expand(false);
-  target.insertBefore(picker,target.querySelector('#exit,#back'));
+  target.insertBefore(picker,target.querySelector('.daoJump,#back'));
  }
 }
 function localize(node){

@@ -63,3 +63,7 @@ html:not(:lang(zh)) main>nav a{white-space:normal;display:grid;place-items:cente
  header .brand img{width:28px}
  #back{font-size:12px}
 }
+footer #exit{display:flex;align-items:center;justify-content:center;gap:7px;margin:20px auto 0;min-width:128px;min-height:44px;padding:9px 22px;font-size:14px}
+footer #exit svg{margin:0}
+#x13Lang #x13Options{position:absolute;box-sizing:border-box;min-width:0;width:224px;top:calc(100% + 6px);overflow-wrap:anywhere}
+#x13Lang #x13Options button{white-space:normal;text-align:left}
