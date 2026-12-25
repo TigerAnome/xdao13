@@ -75,31 +75,31 @@ table,th,#roster table{font-size:12px}td em{font-size:11px}
 #distribution table,#components table,#role table,#dividends table{table-layout:fixed}td:not(:first-child){white-space:normal;overflow-wrap:anywhere}#distribution th:first-child{width:33%}#distribution th:nth-child(2),#distribution th:nth-child(3){width:18%}#components th:first-child{width:44%}#income{scroll-margin-top:10px}#roster button{overflow-wrap:anywhere}</style>
 <link rel="stylesheet" href="./language.css?v=4">
 <script defer src="./locales.js?v=1"></script>
-<script defer src="./seat-words.js"></script>
+<script defer src="./seat-words.js?v=2"></script>
 <script defer src="./language.js?v=4"></script>
-<script defer src="./seats.js"></script>
+<script defer src="./seats.js?v=2"></script>
 <body>
 <header><div><a class="brand" href="./"><img src="./x13-192.png" alt="">XDAO13</a><a id="back" href="./">← 返回成员中心</a></div></header>
 <main>
-<div class="mast"><small>XDAO13　/　USD</small><h1>十三席收益测算</h1><p>13 × 100 = 1,300 <span>家俱乐部</span></p></div>
+<div class="mast"><small>XDAO13　/　USD</small><h1>十三席收益测算</h1><p><span>实际运营</span>　13 × 10 − 30 = 100 <span>家俱乐部</span><br><span>达成率</span>　76.92%</p></div>
 <div class="cols">
 <section><div class="flex"><h2><i>01</i>测算条件</h2><button id="reset">恢复示例</button></div>
 <div class="inputs">
 <label>单家日流水（USD）<input id="volume" type="number" inputmode="numeric" min="0" max="100000000" step="1" value="100000"></label>
-<label>每席计佣家数<input id="paid" type="number" inputmode="numeric" min="0" max="100" value="100"></label>
-<label>全网推广人数<input id="people" type="number" inputmode="numeric" min="13" max="100000000" value="1300"></label>
+<label>13 席推广计佣总家数<input id="paid" type="number" inputmode="numeric" min="0" max="100" value="13"></label>
+<label>全网推广人数<input id="people" type="number" inputmode="numeric" min="13" max="100000000" value="100"></label>
 </div>
-<p>每席发展 100 家，含自营 1 家。默认 100 家均计推广佣金。每人只领一份推广人均分。</p>
-<p>本页按俱乐部方案独立测算，不与成员中心的 DEX 示例叠加。</p><p>按 30 天估算，未扣成本，不含 DEX 和持币分红。仅作模拟，不保证收益。</p>
+<p>每席目标 10 家，全网目标 130 家。假设 30 家未达成，按 100 家运营。默认每席自营 1 家、推广计佣 1 家。</p>
+<p>推广佣金按计佣家数均摊，推广人分红按人数均分。</p><p>本页按俱乐部方案独立测算，不与成员中心的 DEX 示例叠加。</p><p>按 30 天估算，未扣成本，不含 DEX 和持币分红。仅作模拟，不保证收益。</p>
 </section>
-<section><h2><i>02</i>选择成员</h2><div class="strip" id="seats"></div><p>各席流水相同，贡献权重均为 1/13。</p></section>
+<section><h2><i>02</i>选择成员</h2><div class="strip" id="seats"></div><p>按贡献相同估算每席平均值，权重为 1/13。实际分配取决于贡献和推广归属。</p></section>
 </div>
 <div class="cols">
 <section id="income"><div id="selected"></div>
 <div class="pair" aria-live="polite"><div><small>每日合计</small><strong id="daily"></strong></div><div><small>每月合计</small><strong id="monthly"></strong></div></div>
 <div id="components"></div><p id="comparison"></p>
 </section>
-<section><h2><i>03</i>从单家到全网</h2><div class="flow" id="flow"></div><p>席位池的 30% 均分，70% 按贡献分配。主理人两项均分按 1,300 家计算。</p><p>示例中的 5,000 美元是手续费。用同额资金完成 10 万美元流水需要周转 20 次，不保证能实现。</p></section>
+<section><h2><i>03</i>从单家到全网</h2><div class="flow" id="flow"></div><p>席位池的 30% 均分，70% 按贡献分配。主理人两项均分按 100 家计算。</p><p>示例中的 5,000 美元是手续费。用同额资金完成 10 万美元流水需要周转 20 次，不保证能实现。</p></section>
 </div>
 <div class="cols">
 <section><h2><i>04</i>手续费的九项去向</h2><div id="distribution"></div></section>

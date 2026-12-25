@@ -49,15 +49,15 @@ Object.assign(window.x13LocaleData.words,{
   "Volume harian per klub (USD)",
   "Оборот клуба за день (USD)"
  ],
- "每席计佣家数": [
-  "Referred clubs per seat",
-  "席ごとの紹介対象数",
-  "좌석당 수수료 대상 클럽",
-  "CLB tính hoa hồng mỗi ghế",
-  "คลับที่ได้ค่านายหน้าต่อที่นั่ง",
-  "Kelab berkomisen setiap kerusi",
-  "Klub berkomisi per kursi",
-  "Клубов с комиссией за место"
+ "13 席推广计佣总家数": [
+  "Clubs credited to all 13 seats",
+  "13席の紹介対象合計",
+  "13석 추천 클럽 합계",
+  "Tổng CLB tính hoa hồng cho 13 ghế",
+  "คลับที่คิดค่านายหน้ารวม 13 ที่นั่ง",
+  "Jumlah kelab berkomisen bagi 13 kerusi",
+  "Total klub berkomisi untuk 13 kursi",
+  "Клубов с комиссией на все 13 мест"
  ],
  "全网推广人数": [
   "Eligible promoters",
@@ -69,15 +69,15 @@ Object.assign(window.x13LocaleData.words,{
   "Total promotor",
   "Всего промоутеров"
  ],
- "每席发展 100 家，含自营 1 家。默认 100 家均计推广佣金。每人只领一份推广人均分。": [
-  "Each seat develops 100 clubs, including one it runs. All 100 earn referral fees by default. Each promoter gets one pool share.",
-  "各席100クラブ、うち直営1。初期設定は100件に紹介料。紹介者の均等分は1人1口。",
-  "좌석당 직영 1곳 포함 100곳입니다. 기본 추천 수수료는 100곳, 균등 배당은 1인 1몫입니다.",
-  "Mỗi ghế phát triển 100 CLB, tự quản 1. Mặc định tính hoa hồng cả 100. Mỗi người giới thiệu nhận một phần chia đều.",
-  "แต่ละที่นั่งพัฒนา 100 คลับ บริหารเอง 1 แห่ง ค่าเริ่มต้นคิดค่านายหน้าทั้ง 100 แห่ง ส่วนแบ่งผู้แนะนำคนละหนึ่งส่วน",
-  "Setiap kerusi membangunkan 100 kelab termasuk satu kelolaan sendiri. Lalai 100 layak komisen. Setiap perujuk mendapat satu bahagian.",
-  "Setiap kursi mengembangkan 100 klub termasuk 1 yang dikelola sendiri. Default 100 klub berkomisi. Satu bagian per promotor.",
-  "На место приходится 100 клубов, включая один собственный. По умолчанию комиссия со всех 100. У каждого промоутера одна доля пула."
+ "每席目标 10 家，全网目标 130 家。假设 30 家未达成，按 100 家运营。默认每席自营 1 家、推广计佣 1 家。": [
+  "10 clubs per seat, 130 planned. Allowing for 30 shortfalls leaves 100 active. Each seat runs one club and earns referral fees on one by default.",
+  "各席10、全体130クラブが目標。未達30を除き100で試算。各席直営1、紹介料対象1が初期値。",
+  "좌석당 10곳, 총 130곳 중 미달 30곳을 제외한 100곳 기준입니다. 기본은 직영 1곳, 추천 1곳입니다.",
+  "Mục tiêu 10 CLB mỗi ghế, tổng 130. Trừ 30 chưa đạt còn 100. Mặc định mỗi ghế quản lý 1 và nhận hoa hồng 1 CLB.",
+  "เป้า 10 คลับต่อที่นั่ง รวม 130 หัก 30 เหลือ 100 ค่าเริ่มต้นบริหาร 1 และรับค่านายหน้า 1 คลับต่อที่นั่ง",
+  "Sasaran 10 kelab setiap kerusi, 130 keseluruhan. Tolak 30, tinggal 100 aktif. Setiap kerusi mengurus satu dan merujuk satu.",
+  "Target 10 klub per kursi, total 130. Dikurangi 30 tersisa 100 aktif. Setiap kursi mengelola satu dan mendapat komisi satu klub.",
+  "Цель — 10 клубов на место, всего 130. За вычетом 30 остаётся 100. По умолчанию на место один свой клуб и комиссия с одного."
  ],
  "按 30 天估算，未扣成本，不含 DEX 和持币分红。仅作模拟，不保证收益。": [
   "30-day gross estimates exclude costs, DEX and token-holder rewards. No payout is guaranteed.",
@@ -99,15 +99,15 @@ Object.assign(window.x13LocaleData.words,{
   "Pilih anggota",
   "Выберите участника"
  ],
- "各席流水相同，贡献权重均为 1/13。": [
-  "Equal volume gives each seat a 1/13 weight.",
-  "同額のため各席の比重は1/13。",
-  "동일 거래액으로 가중치는 각 1/13입니다.",
-  "Doanh số bằng nhau, mỗi ghế chiếm 1/13.",
-  "ยอดเท่ากัน น้ำหนักที่นั่งละ 1/13",
-  "Volum sama, wajaran 1/13 setiap kerusi.",
-  "Volume sama, bobot tiap kursi 1/13.",
-  "При равных оборотах вес каждого равен 1/13."
+ "按贡献相同估算每席平均值，权重为 1/13。实际分配取决于贡献和推广归属。": [
+  "Per-seat averages assume equal weights of 1/13. Actual shares depend on contributions and referrals.",
+  "均等貢献で各席1/13の平均。実際は貢献と紹介実績によります。",
+  "동일 기여도 1/13 기준 평균입니다. 실제 금액은 기여와 추천 실적에 따릅니다.",
+  "Bình quân mỗi ghế 1/13. Thực tế tùy đóng góp và giới thiệu.",
+  "เฉลี่ยที่นั่งละ 1/13 ตามสมมติฐานว่าผลงานเท่ากัน ยอดจริงขึ้นกับผลงานและการแนะนำ",
+  "Purata 1/13 bagi setiap kerusi. Agihan sebenar ikut sumbangan dan rujukan.",
+  "Rata-rata 1/13 per kursi. Pembagian aktual sesuai kontribusi dan rujukan.",
+  "Среднее при равном вкладе 1/13. Выплаты зависят от вклада и привлечения."
  ],
  "每日合计": [
   "Daily total",
@@ -139,15 +139,15 @@ Object.assign(window.x13LocaleData.words,{
   "Klub dan jaringan",
   "От клуба к сети"
  ],
- "席位池的 30% 均分，70% 按贡献分配。主理人两项均分按 1,300 家计算。": [
-  "30% of the seat pool is split equally and 70% by contribution. Both lead pools split across 1,300 clubs.",
-  "席プールは30%均等、70%貢献別。代表の2プールは1,300クラブで等分。",
-  "좌석 풀 30% 균등, 70% 기여도 기준. 대표 풀 두 개는 1,300곳에 균등 배분합니다.",
-  "Quỹ ghế chia đều 30%, theo đóng góp 70%. Hai quỹ chủ CLB chia đều 1.300 CLB.",
-  "กองที่นั่งแบ่งเท่ากัน 30% ตามผลงาน 70% สองกองผู้บริหารแบ่งให้ 1,300 คลับเท่ากัน",
-  "Dana kerusi 30% sama rata, 70% ikut sumbangan. Dua dana ketua dibahagi antara 1,300 kelab.",
-  "Dana kursi 30% merata dan 70% menurut kontribusi. Dua dana pengelola dibagi rata ke 1.300 klub.",
-  "30% пула мест поровну, 70% по вкладу. Оба фонда руководителей делятся на 1 300 клубов."
+ "席位池的 30% 均分，70% 按贡献分配。主理人两项均分按 100 家计算。": [
+  "30% of the seat pool is split equally and 70% by contribution. Both lead pools split across 100 clubs.",
+  "席プールは30%均等、70%貢献別。代表の2プールは100クラブで等分。",
+  "좌석 풀 30% 균등, 70% 기여도 기준. 대표 풀 두 개는 100곳에 균등 배분합니다.",
+  "Quỹ ghế chia đều 30%, theo đóng góp 70%. Hai quỹ chủ CLB chia đều 100 CLB.",
+  "กองที่นั่งแบ่งเท่ากัน 30% ตามผลงาน 70% สองกองผู้บริหารแบ่งให้ 100 คลับเท่ากัน",
+  "Dana kerusi 30% sama rata, 70% ikut sumbangan. Dua dana ketua dibahagi antara 100 kelab.",
+  "Dana kursi 30% merata dan 70% menurut kontribusi. Dua dana pengelola dibagi rata ke 100 klub.",
+  "30% пула мест поровну, 70% по вкладу. Оба фонда руководителей делятся на 100 клубов."
  ],
  "手续费的九项去向": [
   "Nine fee allocations",
@@ -488,6 +488,46 @@ Object.assign(window.x13LocaleData.words,{
   "Fi contoh USD5,000. Modal sama perlu berputar 20 kali untuk USD100,000, tanpa jaminan.",
   "Biaya contoh USD5.000. Modal sama harus berputar 20 kali untuk USD100.000, tanpa jaminan.",
   "Комиссия в примере — $5 000. С таким капиталом для оборота $100 000 нужно 20 оборотов, что не гарантировано."
+ ],
+ "实际运营": [
+  "Active clubs",
+  "稼働中",
+  "운영 중",
+  "Đang hoạt động",
+  "เปิดดำเนินการ",
+  "Aktif",
+  "Aktif",
+  "Активные клубы"
+ ],
+ "达成率": [
+  "Completion",
+  "達成率",
+  "달성률",
+  "Tỷ lệ đạt",
+  "อัตราสำเร็จ",
+  "Pencapaian",
+  "Pencapaian",
+  "Выполнение"
+ ],
+ "每席目标": [
+  "Target per seat",
+  "各席の目標",
+  "좌석당 목표",
+  "Mục tiêu mỗi ghế",
+  "เป้าต่อที่นั่ง",
+  "Sasaran sekerusi",
+  "Target per kursi",
+  "Цель на место"
+ ],
+ "推广佣金按计佣家数均摊，推广人分红按人数均分。": [
+  "Referral fees are averaged over 13 seats. Promoter rewards are split per person.",
+  "紹介料は13席平均、紹介者配当は人数で等分。",
+  "추천 수수료는 13석 평균, 배당은 인원별 균등 분배입니다.",
+  "Hoa hồng tính bình quân 13 ghế. Cổ tức chia theo số người giới thiệu.",
+  "ค่านายหน้าเฉลี่ย 13 ที่นั่ง ปันผลแบ่งตามจำนวนผู้แนะนำ",
+  "Komisen dipuratakan bagi 13 kerusi. Agihan perujuk mengikut bilangan orang.",
+  "Komisi dirata-ratakan untuk 13 kursi. Dividen dibagi per promotor.",
+  "Комиссии усреднены по 13 местам. Выплаты промоутерам делятся по числу участников."
  ]
 });
-Object.assign(window.x13LocaleData.traditional,{"币": "幣", "择": "擇", "计": "計", "页": "頁", "内": "內", "转": "轉", "单": "單", "证": "證", "对": "對", "决": "決", "权": "權", "为": "為", "仓": "倉", "占": "佔", "仅": "僅", "测": "測", "两": "兩", "复": "復", "会": "會", "拟": "擬", "红": "紅", "资": "資", "领": "領", "选": "選", "佣": "傭", "条": "條", "现": "現", "费": "費", "乐": "樂", "叠": "疊", "认": "認", "广": "廣", "运": "運", "时": "時", "营": "營", "献": "獻", "额": "額", "续": "續", "从": "從", "网": "網", "战": "戰", "体": "體", "万": "萬", "项": "項", "细": "細", "实": "實", "数": "數", "发": "發", "独": "獨", "与": "與", "于": "於", "贡": "貢", "员": "員", "奖": "獎"});
+Object.assign(window.x13LocaleData.traditional,{"红": "紅", "达": "達", "择": "擇", "献": "獻", "标": "標", "权": "權", "际": "際", "页": "頁", "时": "時", "于": "於", "设": "設", "乐": "樂", "额": "額", "证": "證", "万": "萬", "转": "轉", "从": "從", "叠": "疊", "占": "佔", "佣": "傭", "广": "廣", "战": "戰", "与": "與", "体": "體", "对": "對", "归": "歸", "会": "會", "独": "獨", "实": "實", "续": "續", "内": "內", "测": "測", "复": "復", "运": "運", "选": "選", "决": "決", "仅": "僅", "项": "項", "拟": "擬", "为": "為", "贡": "貢", "摊": "攤", "认": "認", "币": "幣", "条": "條", "两": "兩", "奖": "獎", "资": "資", "数": "數", "计": "計", "现": "現", "员": "員", "单": "單", "费": "費", "营": "營", "属": "屬", "总": "總", "网": "網", "仓": "倉", "细": "細"});

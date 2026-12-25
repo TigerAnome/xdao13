@@ -1,10 +1,10 @@
 'use strict';
 function calculate(volume,paid,people){
- const network=volume*1300,fee=network*.05;
+ const network=volume*100,fee=network*.05;
  const allocation=[20,18,14,12,10,10,10,3,3].map(p=>fee*p/100);
  const pool=allocation[7],equal=pool*.3/13,weighted=pool*.7/13;
  const third=allocation[1]/3;
- const parts=[equal+weighted,volume*.007,allocation[4]/1300,third/1300,volume*paid*.0015,third/people];
+ const parts=[equal+weighted,volume*.007,allocation[4]/100,third/100,volume*paid*.0015/13,third/people];
  const day=parts.reduce((a,b)=>a+b,0);
  return {network,fee,allocation,pool,equal,weighted,third,parts,day,month:day*30};
 }
@@ -37,18 +37,19 @@ else (()=>{
  const [v,p,h]=fields.map(read);
  const {network,fee,allocation,pool,equal,weighted,third,parts,day,month}=calculate(v,p,h);
  $('daily').textContent=cash(day);$('monthly').textContent=cash(month);
- const formulas=[cash(pool)+' ÷ 13',cash(v)+' × 0.7%',cash(allocation[4])+' ÷ 1,300',cash(third)+' ÷ 1,300',cash(v)+' × '+p+' × 0.15%',cash(third)+' ÷ '+num(h)];
+ const formulas=[cash(pool)+' ÷ 13',cash(v)+' × 0.7%',cash(allocation[4])+' ÷ 100',cash(third)+' ÷ 100',cash(v)+' × '+p+' × 0.15% ÷ 13',cash(third)+' ÷ '+num(h)];
  $('components').innerHTML=bar(parts)+table(['收益明细','每日','每月'],parts.map((a,i)=>row([dot(i)+'<span>'+labels[i]+'</span><em>'+formulas[i]+'</em>',cash(a),cash(a*30)])));
- const alt=calculate(v,1,h);
+ const alt=calculate(v,13,h);
+ $('comparison').hidden=p===13;
  $('comparison').innerHTML='<span>仅 1 家计推广佣金时</span> · '+cash(alt.day)+' / <span>每日</span> · '+cash(alt.month)+' / <span>每月</span>';
  const block=(name,n,f)=>'<div><span>'+name+'</span><strong>'+cash(n)+'</strong><p>'+f+'</p></div>';
- $('flow').innerHTML=block('单家日手续费',v*.05,cash(v)+' × 5%')+block('每席日流水',v*100,cash(v)+' × 100')+block('全网日流水',network,cash(v*100)+' × 13')+block('全网日手续费',fee,cash(network)+' × 5%')+block('每日席位池',pool,cash(fee)+' × 3% = '+cash(network)+' × 0.15%')+block('每席每日分成',parts[0],'30% ÷ 13 → '+cash(equal)+'　＋　70% × 1/13 → '+cash(weighted));
+ $('flow').innerHTML=block('单家日手续费',v*.05,cash(v)+' × 5%')+block('全网日流水',network,cash(v)+' × 100')+block('每席日流水',network/13,cash(network)+' ÷ 13')+block('全网日手续费',fee,cash(network)+' × 5%')+block('每日席位池',pool,cash(fee)+' × 3% = '+cash(network)+' × 0.15%')+block('每席每日分成',parts[0],'30% ÷ 13 → '+cash(equal)+'　＋　70% × 1/13 → '+cash(weighted));
  const rates=[20,18,14,12,10,10,10,3,3];
  $('distribution').innerHTML=bar(rates)+table(['分配对象','占手续费','占流水','每日'],allocation.map((a,i)=>row([dot(i)+'<span>'+recipients[i]+'</span>',rates[i]+'%',rates[i]/20+'%',cash(a)])),['合计','100%','5%',cash(fee)]);
  $('dividends').innerHTML=table(['分配对象','占流水','每日'],['主理人分红','推广人分红','持币分红'].map(n=>row([n,'0.3%',cash(third)])),['合计','0.9%',cash(allocation[1])]);
  const owner=parts.slice(0,4).reduce((a,b)=>a+b,0);
  $('role').innerHTML='<br><h2>身份对比</h2>'+table(['收益明细','每日','每月'],[['席位与主理人',owner],['推广人增量',parts[4]+parts[5]]].map(([s,a])=>row([s,cash(a),cash(a*30)])),['合计',cash(day),cash(month)]);
- $('totals').innerHTML=table(['星座席位','俱乐部','每日','每月'],names.map((n,i)=>row(['<button data-seat="'+i+'">'+n+'</button>',100,cash(day),cash(month)])),['合计','1,300',cash(day*13),cash(month*13)]);
+ $('totals').innerHTML=table(['星座席位','每席目标','每日','每月'],names.map((n,i)=>row(['<button data-seat="'+i+'">'+n+'</button>',10,cash(day),cash(month)])),['合计','130',cash(day*13),cash(month*13)]);
  select(selected,false);
  }
  fields.forEach(el=>{el.oninput=render;el.onchange=()=>{el.value=read(el);render()}});
