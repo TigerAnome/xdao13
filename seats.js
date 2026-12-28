@@ -15,7 +15,7 @@ else (()=>{
  const ids=names.map((_,i)=>String(i+1).padStart(3,'0'));
  const colors=['#4eeea8','#fbd279','#7ed1ff','#ce9bff','#fe997c','#45d4ce','#ff90bb','#a8c96f','#8a9eff'];
  const labels=['席位分成','自营主理人','主理人平分','主理人分红','推广佣金','推广人分红'];
- const recipients=['基金会运营','全网分红池','俱乐部主理人','国库','主理人平分','Tapeup 蓄水池','全网对战抽奖池','XDAO13','网体推广人'];
+ const recipients=['基金会运营','全网分红池','俱乐部主理人','国库','主理人平分','Tapeup 蓄水池','全网对战抽奖池','TapeDao13','网体推广人'];
  const face=i=>'<span aria-hidden="true" class="face" style="background-image:url(./'+ids[i]+'.webp)"></span>';
  const dot=i=>'<span class="dot" style="background:'+colors[i]+'"></span>';
  const row=(cells,tag='td')=>'<tr>'+cells.map(x=>'<'+tag+'>'+x+'</'+tag+'>').join('')+'</tr>';
@@ -25,7 +25,7 @@ else (()=>{
  $('seats').innerHTML=names.map((n,i)=>'<button data-seat="'+i+'">'+face(i)+'<span>'+n+'</span></button>').join('');
  function select(i,scroll){
   selected=i;
-  $('selected').innerHTML=face(i)+'<div><small>XDAO13 / '+ids[i]+'</small><br><b>'+names[i]+'</b></div>';
+  $('selected').innerHTML=face(i)+'<div><small>TapeDao13 / '+ids[i]+'</small><br><b>'+names[i]+'</b></div>';
   [...$('seats').children].forEach((b,k)=>b.setAttribute('aria-pressed',String(k===i)));
   [...$('totals').querySelectorAll('tbody tr')].forEach((r,k)=>r.classList.toggle('active',k===i));
   if(scroll){history.replaceState(null,'','#'+ids[i]);$('income').scrollIntoView({block:'start'})}
